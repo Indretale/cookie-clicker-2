@@ -168,6 +168,7 @@
             <button class="btn-pill sec-toggle-btn" data-target="customSec">Стиль и скины</button>
             <button class="btn-pill sec-toggle-btn" data-target="playerSec">Плеер</button>
             <button class="btn-pill sec-toggle-btn" data-target="changelogSec">Обновления</button>
+            <button class="btn-pill sec-toggle-btn" data-target="supportSec">Поддержка ✉️</button>
         </div>
 
         <div id="eventsSec" class="section-card panel-closed">
@@ -260,7 +261,28 @@
                 </div>
             </div>
         </div>
-
+        
+     <div id="supportSec" class="section-card panel-closed">
+         <div class="sec-head" data-collapse="supportBody"><b>Новогодняя почта администратора 🎄✉️</b><button class="toggle-sec">Свернуть</button></div>
+         <div id="supportBody" class="sec-body">
+             <div style="font-size:0.86rem;color:#d7ccc8;text-align:center;">Нашли баг, заметили читера в рейтинге или потеряли прогресс? Напишите сообщение напрямую создателю игры!</div>
+             <div class="panel-row">
+                 <select id="supTopic" class="mp-input" style="width:210px;background:#1e1207;">
+                     <option value="Баг или ошибка">🐞 Баг или ошибка</option>
+                     <option value="Жалоба на игрока">🛡️ Жалоба на игрока</option>
+                     <option value="Проблема с сохранением">💾 Проблема с сохранением</option>
+                     <option value="Идея для обновления">💡 Идея для обновления</option>
+                 </select>
+                 <label style="font-size:0.85rem;"><input type="checkbox" id="supAttachSave"> Прикрепить код сохранения</label>
+             </div>
+             <textarea id="supText" class="mp-input" rows="3" maxlength="500" placeholder="Опишите ваш вопрос или предложение (до 500 символов)..." style="width:100%;resize:vertical;"></textarea>
+             <div class="panel-row">
+                 <button id="sendSupportBtn" class="mp-btn">Отправить письмо 🎁</button>
+                 <span id="supStatus" style="font-size:0.85rem;color:#81c784;"></span>
+             </div>
+         </div>
+     </div>
+        
         <div class="pc-layout">
             <div class="pc-col">
                 <div id="invSec" class="section-card">
@@ -1006,6 +1028,40 @@
             if (Date.now() - lastSyncTime > 3000) { lastSyncTime = Date.now(); syncLeaderboardOnline(); }
             updateUI();
         }, 100);
+        var lastTicketTime = 0;
+        document.getElementById('sendSupportBtn').onclick = function() {
+            var txt = document.getElementById('supText').value.trim();
+            var topic = document.getElementById('supTopic').value;
+            var attach = document.getElementById('supAttachSave').checked;
+            var statusEl = document.getElementById('supStatus');
+            if (txt.length < 3) { statusEl.style.color = '#e57373'; statusEl.textContent = 'Напишите хотя бы пару слов!'; return; }
+            if (Date.now() - lastTicketTime < 120000) { statusEl.style.color = '#e57373'; statusEl.textContent = 'Подождите 2 минуты перед следующим письмом.'; return; }
+            var btn = this; btn.disabled = true;
+            var ticketId = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            var payload = {
+                pid: playerId,
+                name: playerName,
+                topic: topic,
+                text: txt,
+                save: attach ? (localStorage.getItem('cookieClicker_saveData') || '') : '',
+                time: new Date().toLocaleString('ru-RU')
+            };
+            fetch(FIREBASE_URL + '/tickets/' + ticketId + '.json', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).then(function(res) {
+                if (!res.ok) throw new Error();
+                lastTicketTime = Date.now();
+                document.getElementById('supText').value = '';
+                statusEl.style.color = '#81c784';
+                statusEl.textContent = 'Письмо доставлено администратору! 🎄';
+                showToast('Обращение отправлено!');
+            }).catch(function() {
+                statusEl.style.color = '#e57373';
+                statusEl.textContent = 'Ошибка отправки. Проверьте интернет.';
+            }).finally(function() { btn.disabled = false; });
+        };
         loadGame(); startRealtimeLeaderboard(); setSkin(currentSkin); recalc(); renderPlaylist(); renderSkins(); renderAchievements(); renderShop(); updateUI();
     </script>
 </body>
