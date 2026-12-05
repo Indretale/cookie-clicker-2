@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Куки Кликер — New Year 2026-2027 Release</title>
+    <style>
+        :root { --bg: #2b1d0e; --card: rgba(0,0,0,0.48); --border: rgba(255,152,0,0.35); --accent: #ff9800; --btn-txt: #1e1207; --radius: 18px; --shadow: 0 8px 24px rgba(0,0,0,0.4); --font: sans-serif; }
+        * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; font-family: var(--font); }
+        body { margin: 0; background: var(--bg); color: #fff; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 14px; transition: background 0.35s, color 0.35s; position: relative; overflow-x: hidden; touch-action: manipulation; }
+        body.theme-cyber { --bg: radial-gradient(circle at top, #1f0933, #08020d); --card: rgba(22, 8, 38, 0.88); --border: #ff007f; --accent: #00f0ff; --btn-txt: #08020d; --radius: 4px; --shadow: 0 0 18px rgba(255, 0, 127, 0.45); --font: 'Courier New', monospace; }
+        body.theme-neon { --bg: linear-gradient(135deg, #091428, #142850, #27496d); --card: rgba(255, 255, 255, 0.08); --border: #00e5ff; --accent: #00e5ff; --btn-txt: #091428; --radius: 22px; --shadow: 0 0 22px rgba(0, 229, 255, 0.3); }
+        body.theme-space { --bg: radial-gradient(circle at center, #141e30 0%, #05080f 100%); --card: rgba(10, 18, 32, 0.9); --border: #64ffda; --accent: #64ffda; --btn-txt: #05080f; --radius: 10px; --shadow: 0 0 15px rgba(100, 255, 218, 0.25); --font: monospace; }
+        body.theme-emerald { --bg: linear-gradient(135deg, #072215, #0f3d26); --card: rgba(4, 24, 14, 0.72); --border: #69f0ae; --accent: #ffd740; --btn-txt: #072215; --radius: 16px; --shadow: 0 10px 25px rgba(0,0,0,0.5); }
+        body.theme-xmas { --bg: linear-gradient(180deg, #071930 0%, #103559 65%, #1c4e75 100%); --card: rgba(8, 25, 48, 0.82); --border: #80deea; --accent: #ff5252; --btn-txt: #fff; --radius: 18px; --shadow: 0 0 22px rgba(128, 222, 234, 0.35); }
+        body.ny2027-mode { --bg: radial-gradient(circle at top, #2a0845, #090314); --card: rgba(20, 8, 42, 0.86); --border: #ffd700; --accent: #00f5d4; --btn-txt: #090314; --radius: 20px; --shadow: 0 0 28px rgba(0, 245, 212, 0.45); }
+        body.kai-mode { --bg: radial-gradient(circle at top, #291306, #0d0907); --card: rgba(18, 10, 6, 0.9); --border: #ff6d00; --accent: #ff6d00; --btn-txt: #000; }
+        body.ut-mode { --bg: #000 !important; --card: #000 !important; --border: #fff !important; --accent: #ffeb3b !important; --btn-txt: #000 !important; --radius: 0px !important; --shadow: none !important; --font: monospace !important; }
+        #bgEqualizer, #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+        #bgEqualizer { top: auto; height: 220px; opacity: 0.55; }
+        .xmas-trees { display: none; position: fixed; bottom: 0; left: 0; width: 100%; height: 110px; pointer-events: none; z-index: 0; opacity: 0.45; }
+        body.xmas-world .xmas-trees { display: flex; justify-content: space-around; align-items: flex-end; font-size: 4.2rem; line-height: 1; }
+        .main-wrap { position: relative; z-index: 1; width: 100%; max-width: 850px; display: flex; flex-direction: column; align-items: center; }
+        h1 { margin: 4px 0 12px; font-size: 1.8rem; text-align: center; }
+        .top-bar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 12px; width: 100%; }
+        .btn-pill { background: var(--card); border: 2px solid var(--accent); color: var(--accent); padding: 8px 14px; border-radius: var(--radius); cursor: pointer; font-size: 0.88rem; font-weight: bold; }
+        .section-card { background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 12px; width: 100%; backdrop-filter: blur(6px); overflow: hidden; transition: max-height 0.4s ease, opacity 0.35s ease, margin 0.35s ease, padding 0.35s ease; max-height: 1200px; opacity: 1; }
+        .section-card.panel-closed { max-height: 0 !important; opacity: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; border-width: 0 !important; pointer-events: none; }
+        .sec-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; }
+        .sec-head h2, .sec-head b { margin: 0; font-size: 1.05rem; color: var(--accent); }
+        .toggle-sec { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; }
+        .sec-body { overflow: hidden; max-height: 900px; opacity: 1; margin-top: 12px; display: flex; flex-direction: column; gap: 10px; transition: max-height 0.4s ease, opacity 0.3s ease, margin-top 0.35s ease; }
+        .sec-body.hidden { max-height: 0 !important; opacity: 0 !important; margin-top: 0 !important; pointer-events: none; }
+        .panel-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+        .timer-banner { background: rgba(0,0,0,0.45); border: 1px solid var(--accent); border-radius: 12px; padding: 8px 14px; text-align: center; font-size: 0.92rem; color: #fff; }
+        .timer-banner b { color: #ffd740; font-size: 1.05rem; }
+        .player-tracks { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .track-btn { background: rgba(255,255,255,0.07); border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.85rem; }
+        .track-btn.active { background: var(--accent); color: var(--btn-txt); font-weight: bold; }
+        .mp-input { background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 8px; width: 135px; font-size: 0.9rem; user-select: text; }
+        .mp-btn { background: var(--accent); border: none; color: var(--btn-txt); font-weight: bold; padding: 8px 14px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.9rem; }
+        .mp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .log-list, .lb-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: #e0e0e0; max-height: 220px; overflow-y: auto; }
+        .log-item { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; }
+        .log-item b { color: var(--accent); display: block; margin-bottom: 2px; }
+        .lb-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; }
+        .lb-row.me { border-color: var(--accent); background: rgba(255,255,255,0.14); font-weight: bold; }
+        .event-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+        .ev-item { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+        .gold-frame { border: 2px solid #ffd700 !important; box-shadow: 0 0 12px rgba(255, 215, 0, 0.45); }
+        .rainbow-frame { border: 2px solid transparent !important; background-image: linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #ff007f, #ff9800, #ffeb3b, #00e676, #00e5ff, #d500f9); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 0 16px rgba(255, 0, 127, 0.55); }
+        .cookie-section, .shop-section { flex: 1; min-width: 280px; background: var(--card); border: 2px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px; backdrop-filter: blur(6px); width: 100%; }
+        .cookie-section { text-align: center; display: flex; flex-direction: column; align-items: center; }
+        .score { font-size: 2.1rem; font-weight: bold; color: var(--accent); }
+        .cps { font-size: 0.95rem; color: #d7ccc8; margin: 4px 0 12px; }
+        .cookie-stage { position: relative; width: 240px; height: 240px; display: flex; align-items: center; justify-content: center; margin: 4px 0; }
+        #visualOrbit { position: absolute; inset: 0; pointer-events: none; animation: orbitSpin 28s linear infinite; }
+        .orbit-item { position: absolute; font-size: 1.25rem; transform: translate(-50%, -50%); filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); }
+        @keyframes orbitSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #cookie { width: 175px; height: 175px; background: radial-gradient(circle at 30% 30%, #e68a2e, #8c4600); background-size: cover; background-position: center; border-radius: 50%; position: relative; cursor: pointer; box-shadow: 0 10px 20px rgba(0,0,0,0.5); transition: transform 0.08s; }
+        #cookie:active { transform: scale(0.92); }
+        .chip { position: absolute; background: #3e1f0d; border-radius: 50%; pointer-events: none; }
+        .skin-btn { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: #fff; padding: 6px 10px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.82rem; }
+        .skin-btn.active { border-color: var(--accent); background: var(--accent); color: var(--btn-txt); font-weight: bold; }
+        .skin-preview { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto 6px; position: relative; background: radial-gradient(circle at 30% 30%, #e68a2e, #8c4600); box-shadow: 0 4px 10px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .skin-preview.p-lava { background: radial-gradient(circle at 30% 30%, #ff9100, #d84315); box-shadow: 0 0 12px #ff6f00; }
+        .skin-preview.p-gold { background: radial-gradient(circle at 30% 30%, #ffe57f, #ff8f00); box-shadow: 0 0 12px #ffc107; }
+        .skin-preview.p-mint { background: radial-gradient(circle at 30% 30%, #a7ffeb, #00bfa5); box-shadow: 0 0 12px #00bfa5; }
+        .skin-preview.p-ruby { background: radial-gradient(circle at 30% 30%, #ff8a80, #c62828); box-shadow: 0 0 12px #c62828; }
+        .skin-preview.p-cosmic { background: radial-gradient(circle at 30% 30%, #7c4dff, #1a237e); border: 2px solid #b388ff; box-shadow: 0 0 14px #7c4dff; }
+        .skin-preview.p-god { background: radial-gradient(circle at 30% 30%, #fff, #ffd700, #ff4081); border: 2px solid #fff; box-shadow: 0 0 16px #ffd700; }
+        .skin-preview.p-snow { background: radial-gradient(circle, rgba(224,247,250,0.35), rgba(0,172,193,0.15)); border: 2px solid #80deea; font-size: 2rem; color: #e0f7fa; }
+        .skin-preview.p-santa { background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c); border: 2px solid #fff; }
+        .skin-preview.p-bauble { background: radial-gradient(circle at 30% 30%, #00e5ff, #01579b); border: 2px solid #ffd700; font-size: 1.7rem; }
+        .skin-preview.p-ginger { background: radial-gradient(circle at 30% 30%, #d2691e, #6d360c); border: 2px dashed #fff; font-size: 1.7rem; }
+        .skin-preview.p-star { background: radial-gradient(circle, #fff9c4, #fbc02d); border: 2px solid #fff; font-size: 1.8rem; box-shadow: 0 0 14px #ffd700; }
+        .skin-preview.p-2027 { background: conic-gradient(from 0deg, #ff007f, #ffd700, #00f5d4, #7b2cbf, #ff007f); border: 2px solid #fff; font-size: 0.62rem; font-weight: 900; color: #fff; }
+        .skin-preview.p-kai { background: radial-gradient(circle at 30% 30%, #26140c, #090504); border: 2px solid #ff6d00; }
+        .skin-preview.p-verity { background: radial-gradient(circle at 35% 30%, #ffee58, #fbc02d); border: 2px solid #f57f17; font-size: 1.2rem; color: #212121; font-weight: bold; }
+        .skin-preview.p-ut { border-radius: 4px; background: #000; border: 2px solid #fff; color: #f00; font-size: 1.5rem; }
+        .skin-preview.p-dr { border-radius: 4px; background: #000; border: 2px solid #ff4081; color: #ffeb3b; font-size: 1.1rem; font-weight: bold; }
+        .inv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+        .inv-card { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; cursor: pointer; position: relative; transition: transform 0.12s, border-color 0.2s; }
+        .inv-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .inv-card.equipped { border: 2px solid var(--accent); background: rgba(255,255,255,0.16); }
+        .inv-del { position: absolute; top: 4px; right: 6px; background: rgba(0,0,0,0.55); color: #ff8a80; border-radius: 50%; width: 18px; height: 18px; line-height: 18px; font-size: 0.8rem; font-weight: bold; }
+        #cookie.skin-lava { background: radial-gradient(circle at 30% 30%, #ff9100, #d84315); box-shadow: 0 0 25px rgba(255, 111, 0, 0.7); }
+        #cookie.skin-lava .chip { background: #fff3e0; }
+        #cookie.skin-gold { background: radial-gradient(circle at 30% 30%, #ffe57f, #ff8f00); box-shadow: 0 0 25px rgba(255, 193, 7, 0.6); }
+        #cookie.skin-mint { background: radial-gradient(circle at 30% 30%, #a7ffeb, #00bfa5); box-shadow: 0 0 25px rgba(0, 191, 165, 0.6); }
+        #cookie.skin-mint .chip { background: #e0f2f1; }
+        #cookie.skin-ruby { background: radial-gradient(circle at 30% 30%, #ff8a80, #c62828); box-shadow: 0 0 25px rgba(198, 40, 40, 0.7); }
+        #cookie.skin-ruby .chip { background: #ffcdd2; }
+        #cookie.skin-cosmic { background: radial-gradient(circle at 30% 30%, #7c4dff, #1a237e); border: 2px solid #b388ff; box-shadow: 0 0 28px rgba(124, 77, 255, 0.7); }
+        #cookie.skin-cosmic .chip { background: #e040fb; }
+        #cookie.skin-god { background: radial-gradient(circle at 30% 30%, #ffffff, #ffd700, #ff4081); border: 3px solid #fff; box-shadow: 0 0 35px #ffd700, 0 0 60px #ff4081; }
+        #cookie.skin-god .chip { background: #fff; }
+        #cookie.skin-snow, #cookie.skin-bauble, #cookie.skin-ginger, #cookie.skin-star { display: flex; align-items: center; justify-content: center; }
+        #cookie.skin-snow .chip, #cookie.skin-bauble .chip, #cookie.skin-ginger .chip, #cookie.skin-star .chip { display: none; }
+        #cookie.skin-snow { background: radial-gradient(circle, rgba(224,247,250,0.35), rgba(0,172,193,0.15)); border: 3px solid #80deea; box-shadow: 0 0 30px #80deea; }
+        #cookie.skin-bauble { background: radial-gradient(circle at 30% 30%, #80deea, #0277bd, #01579b); border: 4px solid #ffd700; box-shadow: 0 0 32px #00e5ff; }
+        #cookie.skin-bauble::before { content: ''; position: absolute; top: -18px; width: 32px; height: 16px; background: linear-gradient(90deg, #ffb300, #fff59d, #ffb300); border-radius: 4px 4px 0 0; border: 2px solid #fff; }
+        #cookie.skin-ginger { background: radial-gradient(circle at 30% 30%, #d2691e, #6d360c); border: 4px dashed #fff; box-shadow: 0 0 25px rgba(255,255,255,0.45); }
+        #cookie.skin-star { background: radial-gradient(circle, #fffde7, #ffd54f, #ff8f00); border: 4px solid #fff; box-shadow: 0 0 40px #ffd700; }
+        .center-emoji-art { display: none; font-size: 6.2rem; line-height: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.65)); pointer-events: none; }
+        #cookie.skin-snow .center-emoji-art, #cookie.skin-bauble .center-emoji-art, #cookie.skin-ginger .center-emoji-art, #cookie.skin-star .center-emoji-art { display: block; }
+        #cookie.skin-2027 { background: conic-gradient(from 0deg, #ff007f, #ffd700, #00f5d4, #7b2cbf, #ff007f); border: 4px solid #fff; box-shadow: 0 0 35px #ffd700, 0 0 60px #ff007f; display: flex; align-items: center; justify-content: center; }
+        #cookie.skin-2027 .chip { display: none; }
+        .ny2027-art { display: none; font-size: 1.55rem; font-weight: 900; color: #fff; text-shadow: 0 2px 10px #000, 0 0 18px #ffd700; background: rgba(0,0,0,0.55); padding: 8px 12px; border-radius: 14px; border: 2px solid #ffd700; pointer-events: none; }
+        #cookie.skin-2027 .ny2027-art { display: block; }
+        #cookie.skin-2027.evolved { background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.9) 0%, #00f5d4 22%, #7b2cbf 60%, #ff007f 100%); border: 5px solid #ffd700; box-shadow: 0 0 45px #00f5d4, 0 0 80px #ffd700, inset 0 0 25px rgba(255,255,255,0.65); }
+        #cookie.skin-2027.evolved::before { content: ''; position: absolute; top: -22px; width: 38px; height: 20px; background: linear-gradient(90deg, #ffd700, #fff, #ffd700); border-radius: 6px 6px 0 0; border: 2px solid #fff; box-shadow: 0 0 12px #ffd700; }
+        #cookie.skin-2027.evolved::after { content: ''; position: absolute; top: -36px; width: 18px; height: 18px; border: 3px solid #ffd700; border-radius: 50%; }
+        #cookie.skin-santa { background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c); border: 4px solid #fff; box-shadow: 0 0 28px rgba(255,82,82,0.7); }
+        #cookie.skin-santa .chip { background: #ffd740; }
+        #cookie.skin-kai { background: radial-gradient(circle at 30% 30%, #26140c, #090504); border: 3px solid #ff6d00; box-shadow: 0 0 30px rgba(255, 109, 0, 0.8); }
+        #cookie.skin-kai .chip { background: #ff6d00; }
+        #cookie.skin-verity { background: radial-gradient(circle at 35% 30%, #ffee58, #fbc02d); border: 3px solid #f57f17; }
+        #cookie.skin-verity .chip, #cookie.skin-ut .chip, #cookie.skin-dr .chip, #cookie.skin-cane .chip { display: none; }
+        #cookie.skin-cane { background: rgba(255,255,255,0.12); border: 3px solid #80deea; box-shadow: 0 0 30px rgba(128,222,234,0.6); display: flex; align-items: center; justify-content: center; }
+        .cane-art { display: none; width: 64px; height: 126px; border: 22px solid transparent; border-bottom: none; border-radius: 45px 45px 0 0; background: repeating-linear-gradient(-45deg, #fff 0 12px, #ff1744 12px 24px); -webkit-mask: radial-gradient(circle at 32px 32px, transparent 12px, #000 13px); mask: radial-gradient(circle at 32px 32px, transparent 12px, #000 13px); transform: rotate(15deg); }
+        #cookie.skin-cane .cane-art { display: block; }
+        .verity-face, .pixel-art { display: none; position: absolute; inset: 0; pointer-events: none; }
+        #cookie.skin-verity .verity-face { display: block; }
+        .v-eye { position: absolute; width: 18px; height: 26px; background: #212121; border-radius: 50%; top: 52px; }
+        .v-eye.left { left: 52px; } .v-eye.right { right: 52px; }
+        .v-mouth { position: absolute; width: 76px; height: 38px; border-bottom: 7px solid #212121; border-radius: 0 0 50px 50px; bottom: 38px; left: 52px; }
+        #cookie.skin-ut, #cookie.skin-dr { border-radius: 0; background: #000; border: 4px solid #fff; box-shadow: none; }
+        #cookie.skin-ut .ut-heart { display: block; width: 10px; height: 10px; top: 18px; left: 10px; box-shadow: 30px 20px #f00, 40px 20px #f00, 50px 20px #f00, 90px 20px #f00, 100px 20px #f00, 110px 20px #f00, 20px 30px #f00, 30px 30px #f00, 40px 30px #f00, 50px 30px #f00, 60px 30px #f00, 80px 30px #f00, 90px 30px #f00, 100px 30px #f00, 110px 30px #f00, 120px 30px #f00, 20px 40px #f00, 30px 40px #f00, 40px 40px #f00, 50px 40px #f00, 60px 40px #f00, 70px 40px #f00, 80px 40px #f00, 90px 40px #f00, 100px 40px #f00, 110px 40px #f00, 120px 40px #f00, 20px 50px #f00, 30px 50px #f00, 40px 50px #f00, 50px 50px #f00, 60px 50px #f00, 70px 50px #f00, 80px 50px #f00, 90px 50px #f00, 100px 50px #f00, 110px 50px #f00, 120px 50px #f00, 30px 60px #f00, 40px 60px #f00, 50px 60px #f00, 60px 60px #f00, 70px 60px #f00, 80px 60px #f00, 90px 60px #f00, 100px 60px #f00, 110px 60px #f00, 40px 70px #f00, 50px 70px #f00, 60px 70px #f00, 70px 70px #f00, 80px 70px #f00, 90px 70px #f00, 100px 70px #f00, 50px 80px #f00, 60px 80px #f00, 70px 80px #f00, 80px 80px #f00, 90px 80px #f00, 60px 90px #f00, 70px 90px #f00, 80px 90px #f00, 70px 100px #f00; }
+        #cookie.skin-dr { border-color: #ff4081; }
+        #cookie.skin-dr .dr-spamton { display: block; width: 12px; height: 12px; top: 14px; left: 8px; box-shadow: 48px 12px #fff, 60px 12px #fff, 72px 12px #fff, 84px 12px #fff, 36px 24px #fff, 48px 24px #fff, 60px 24px #fff, 72px 24px #fff, 84px 24px #fff, 96px 24px #fff, 24px 36px #ff4081, 36px 36px #ff4081, 48px 36px #ff4081, 60px 36px #fff, 72px 36px #ffeb3b, 84px 36px #ffeb3b, 96px 36px #ffeb3b, 24px 48px #ff4081, 36px 48px #ff4081, 48px 48px #ff4081, 60px 48px #fff, 72px 48px #ffeb3b, 84px 48px #ffeb3b, 96px 48px #ffeb3b, 36px 60px #fff, 48px 60px #fff, 60px 60px #fff, 72px 60px #fff, 84px 60px #fff, 96px 60px #fff, 108px 60px #fff, 36px 72px #ff1744, 48px 72px #fff, 60px 72px #fff, 72px 72px #fff, 84px 72px #fff, 96px 72px #ff1744, 48px 84px #fff, 60px 84px #fff, 72px 84px #fff, 84px 84px #fff; }
+        .shop-list { max-height: 360px; overflow-y: auto; padding-right: 4px; }
+        .upgrade { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: calc(var(--radius) / 1.5); padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+        .upgrade:hover:not(.disabled) { background: rgba(255,255,255,0.16); border-color: var(--accent); }
+        .upgrade.disabled { opacity: 0.45; cursor: not-allowed; }
+        .upg-left { display: flex; align-items: center; gap: 12px; }
+        .upg-icon { font-size: 1.8rem; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.08); border: 1px solid var(--border); border-radius: 12px; flex-shrink: 0; }
+        .upgrade p { margin: 0; font-size: 0.85rem; color: #d7ccc8; }
+        .cost { font-weight: bold; color: var(--accent); text-align: right; }
+        .count { font-size: 1.2rem; font-weight: bold; color: #a1887f; text-align: right; }
+        .ach-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+        .ach-item { background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: calc(var(--radius) / 2); padding: 10px 12px; opacity: 0.45; }
+        .ach-item.done { opacity: 1; border-color: var(--accent); background: rgba(255, 255, 255, 0.12); }
+        .ach-item b { display: block; font-size: 0.92rem; color: var(--accent); margin-bottom: 3px; }
+        .ach-item span { font-size: 0.8rem; color: #d7ccc8; }
+        .ach-toast { position: fixed; bottom: 16px; right: 16px; left: 16px; max-width: 340px; margin: 0 auto; background: #111; border: 2px solid var(--accent); color: #fff; padding: 12px 16px; border-radius: 12px; z-index: 9999; text-align: center; animation: floatUp 3s ease forwards; }
+        .floating-text { position: fixed; color: var(--accent); font-weight: bold; font-size: 1.4rem; pointer-events: none; z-index: 9999; text-shadow: 1px 1px 3px #000; animation: floatUp 0.8s ease-out forwards; }
+        @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-55px) scale(1.2); } }
+        .reset-btn { margin-top: 14px; background: transparent; border: 1px solid var(--border); color: #d7ccc8; padding: 8px 14px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.85rem; }
+        .cheat-box { margin-top: 12px; display: flex; gap: 6px; justify-content: center; width: 100%; }
+        .pc-layout, .pc-col { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+        @media (min-width: 1024px) { .main-wrap { max-width: 1380px; } .pc-layout { display: grid; grid-template-columns: 370px 1fr 380px; gap: 18px; align-items: start; } .pc-center { position: sticky; top: 14px; } .pc-layout .section-card { margin-bottom: 0; } .shop-list { max-height: 360px; } .inv-grid, .ach-grid { max-height: 270px; overflow-y: auto; padding-right: 4px; } }
+        @media (max-width: 600px) { body { padding: 10px; } h1 { font-size: 1.5rem; } .cookie-section, .shop-section { padding: 16px; } #cookie { width: 160px; height: 160px; } .score { font-size: 1.85rem; } .shop-list { max-height: 290px; } }
+    </style>
+</head>
+<body>
+    <canvas id="snowCanvas"></canvas>
+    <div class="xmas-trees"><span>🌲</span><span>🎄</span><span>🌲</span><span>🎄</span><span>🌲</span></div>
+    <canvas id="bgEqualizer"></canvas>
+    <div class="main-wrap">
+        <h1>Куки Кликер</h1>
+        <div class="top-bar">
+            <button class="btn-pill sec-toggle-btn" data-target="eventsSec">Ивенты 🎄</button>
+            <button class="btn-pill sec-toggle-btn" data-target="invSec">Инвентарь 🎒</button>
+            <button class="btn-pill sec-toggle-btn" data-target="skinShopSec">Скины 🍪</button>
+            <button class="btn-pill sec-toggle-btn" data-target="lbSec">Лидеры 🏆</button>
+            <button class="btn-pill sec-toggle-btn" data-target="audioSec">Звук</button>
+            <button class="btn-pill sec-toggle-btn" data-target="customSec">Стиль и скины</button>
+            <button class="btn-pill sec-toggle-btn" data-target="playerSec">Плеер</button>
+            <button class="btn-pill sec-toggle-btn" data-target="changelogSec">Обновления</button>
+        </div>
+
+        <div id="eventsSec" class="section-card panel-closed">
+            <div class="sec-head" data-collapse="eventsBody"><b>Новогодний Ивент — Леденец-трость</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="eventsBody" class="sec-body">
+                <div class="timer-banner" id="eventTimerBox">Загрузка таймера...</div>
+                <div class="panel-row">
+                    <button id="modeNormalBtn" class="track-btn active">Обычный мир (Печеньки)</button>
+                    <button id="modeXmasBtn" class="track-btn">Новогодний ивент (Леденцы)</button>
+                </div>
+                <div style="text-align:center;font-size:0.88rem;color:#b2ebf2;">Баланс ивента: <b id="candyBal">0</b> леденцов (прокачки каждого мира работают отдельно!)</div>
+                <div id="eventShopGrid" class="event-shop-grid"></div>
+            </div>
+        </div>
+
+        <div id="lbSec" class="section-card panel-closed">
+            <div class="sec-head" data-collapse="lbBody"><b>Онлайн-список лидеров (Печеньки)</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="lbBody" class="sec-body">
+                <div class="panel-row">
+                    <input type="text" id="playerNameInput" class="mp-input" placeholder="Ваше имя" maxlength="16">
+                    <button id="saveNameBtn" class="mp-btn">Сохранить имя</button>
+                    <button id="refreshLbBtn" class="track-btn">Обновить 🔄</button>
+                </div>
+                <div id="lbList" class="lb-list"></div>
+            </div>
+        </div>
+
+        <div id="audioSec" class="section-card panel-closed">
+            <div class="sec-head" data-collapse="audioBody"><b>Настройки звука и музыки</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="audioBody" class="sec-body">
+                <div class="panel-row">
+                    <label><input type="checkbox" id="sfxCheck" checked> Звуки кликов</label>
+                    <label>SFX: <input type="range" id="sfxVol" min="0" max="1" step="0.05" value="0.7"></label>
+                    <label>Музыка: <input type="range" id="musVol" min="0" max="1" step="0.05" value="0.6"></label>
+                    <label><input type="checkbox" id="loopCheck"> Повтор трека</label>
+                </div>
+            </div>
+        </div>
+        <div id="customSec" class="section-card panel-closed">
+            <div class="sec-head" data-collapse="customBody"><b>Кастомизация (Стиль / Эквалайзер / Скины)</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="customBody" class="sec-body">
+                <div class="panel-row" id="themeBtnRow">
+                    <b>Стиль:</b>
+                    <button class="skin-btn theme-opt active" data-theme="" data-color="#ff9800">Шоколад</button>
+                    <button class="skin-btn theme-opt" data-theme="theme-cyber" data-color="#00f0ff">Киберпанк</button>
+                    <button class="skin-btn theme-opt" data-theme="theme-neon" data-color="#00e5ff">Неон</button>
+                    <button class="skin-btn theme-opt" data-theme="theme-space" data-color="#64ffda">Космос</button>
+                    <button class="skin-btn theme-opt" data-theme="theme-emerald" data-color="#69f0ae">Изумруд</button>
+                </div>
+                <div class="panel-row">
+                    <b>Эквалайзер:</b>
+                    <button class="skin-btn eq-opt active" data-eq="bars">Столбики</button>
+                    <button class="skin-btn eq-opt" data-eq="wave">Волна</button>
+                    <button class="skin-btn eq-opt" data-eq="mirror">Зеркало</button>
+                    <button class="skin-btn eq-opt" data-eq="dots">Точки</button>
+                    <button class="skin-btn eq-opt" data-eq="off">Выкл</button>
+                    <label>Цвет: <input type="color" id="eqColorPicker" value="#ff9800"></label>
+                </div>
+                <div class="panel-row" style="border-top:1px solid rgba(255,255,255,0.1);padding-top:10px;">
+                    <b>Новый скин:</b>
+                    <input type="text" id="newSkinName" class="mp-input" placeholder="Название">
+                    <label>Основа: <input type="color" id="newSkinBase" value="#e91e63"></label>
+                    <label>Крошки: <input type="color" id="newSkinChip" value="#ffffff"></label>
+                    <label><input type="checkbox" id="newSkinNoChips"> Без крошек</label>
+                    <label class="skin-btn" style="cursor:pointer;">Фото <input type="file" id="newSkinImg" accept="image/*" style="display:none;"></label>
+                    <button id="saveCustomSkinBtn" class="mp-btn">Создать</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="playerSec" class="section-card">
+            <div class="sec-head" data-collapse="playerBody"><b id="nowPlaying">Плеер: ничего не играет</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="playerBody" class="sec-body">
+                <div class="panel-row">
+                    <label class="track-btn" style="cursor:pointer;">Загрузить MP3/OGG<input type="file" id="mp3Upload" accept="audio/*" multiple style="display:none;"></label>
+                    <button id="stopMusicBtn" class="track-btn">Стоп</button>
+                </div>
+                <div id="playerTracks" class="player-tracks"></div>
+                <audio id="localAudio" crossorigin="anonymous" controls style="width:100%;height:34px;display:none;"></audio>
+            </div>
+        </div>
+
+        <div id="changelogSec" class="section-card panel-closed">
+            <div class="sec-head" data-collapse="changelogBody"><b>Журнал обновлений</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="changelogBody" class="sec-body">
+                <div class="log-list">
+                    <div class="log-item"><b>v2.5 — Релиз для GitHub Pages и ротация ивента 12 декабря</b>Добавлен таймер смены наборов 12 декабря 00:00, новые ёлочные скины, эволюция модели «2026-2027» в ёлочный шар и праздничный эмбиент.</div>
+                    <div class="log-item"><b>v2.4 — Сбалансированный интерфейс для ПК</b>Магазин скинов перенесён в правую колонку, добавлена прокрутка инвентаря и достижений.</div>
+                    <div class="log-item"><b>v2.2 — ПК-раскладка в 3 колонки и анти-автокликер</b>Добавлена широкая раскладка, 12 новогодних прокачек, защита от автокликеров и живой рейтинг.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pc-layout">
+            <div class="pc-col">
+                <div id="invSec" class="section-card">
+                    <div class="sec-head" data-collapse="invBody"><b>Инвентарь скинов (<span id="invCount">3</span>)</b><button class="toggle-sec">Свернуть</button></div>
+                    <div id="invBody" class="sec-body"><div id="skinBar" class="inv-grid"></div></div>
+                </div>
+                <div class="section-card">
+                    <div class="sec-head" data-collapse="achBody"><h2>Достижения (<span id="achCount">0</span>/<span id="achTotal">0</span>)</h2><button class="toggle-sec">Свернуть</button></div>
+                    <div id="achBody" class="sec-body"><div id="achGrid" class="ach-grid"></div></div>
+                </div>
+            </div>
+
+            <div class="pc-col pc-center">
+                <div class="cookie-section">
+                    <div class="score"><span id="cookies">0</span> <span id="currencyLabel">печенек</span></div>
+                    <div class="cps">в сек: <span id="cps">0</span> | за клик: <span id="cpc">1</span></div>
+                    <div class="cookie-stage">
+                        <div id="visualOrbit"></div>
+                        <div id="cookie">
+                            <div class="chip" style="width:24px;height:24px;top:35px;left:50px"></div>
+                            <div class="chip" style="width:30px;height:30px;top:80px;left:100px"></div>
+                            <div class="chip" style="width:20px;height:20px;top:120px;left:55px"></div>
+                            <div class="chip" style="width:24px;height:24px;top:45px;left:115px"></div>
+                            <div class="cane-art"></div>
+                            <div class="center-emoji-art" id="centerEmojiArt">❄</div>
+                            <div class="ny2027-art">2026-2027</div>
+                            <div class="verity-face"><div class="v-eye left"></div><div class="v-eye right"></div><div class="v-mouth"></div></div>
+                            <div class="pixel-art ut-heart"></div>
+                            <div class="pixel-art dr-spamton"></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:14px;"><button id="frenzyBtn" class="mp-btn">Лихорадка x2 (500)</button></div>
+                    <button class="reset-btn" id="resetBtn">Полный сброс</button>
+                    <div class="cheat-box">
+                        <input type="text" id="cheatInput" class="mp-input" placeholder="Чит-код...">
+                        <button id="cheatBtn" class="mp-btn">ОК</button>
+                    </div>
+                    <div id="cheatMsg" style="font-size:0.85rem;margin-top:6px;min-height:18px;color:#81c784"></div>
+                </div>
+            </div>
+
+            <div class="pc-col">
+                <div class="shop-section">
+                    <div class="sec-head" data-collapse="shopBody"><h2 id="shopTitle">Магазин улучшений</h2><button class="toggle-sec">Свернуть</button></div>
+                    <div id="shopBody" class="sec-body"><div id="shop" class="shop-list"></div></div>
+                </div>
+                <div id="skinShopSec" class="section-card">
+                    <div class="sec-head" data-collapse="skinShopBody"><b>Магазин скинов (Печеньки)</b><button class="toggle-sec">Свернуть</button></div>
+                    <div id="skinShopBody" class="sec-body"><div id="normalSkinShopGrid" class="event-shop-grid"></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        var worldMode = 'normal', isInf = false, firstAudioStarted = false, playerName = 'Вы';
+        var PHASE2_START = new Date('2026-12-12T00:00:00').getTime();
+        var PHASE2_END = new Date('2026-12-19T00:00:00').getTime();
+        function isPhase2() { return Date.now() >= PHASE2_START; }
+
+        var FIREBASE_URL = 'https://cookie-clicker-2-local-default-rtdb.firebaseio.com/';
+        var playerId = localStorage.getItem('cookieClicker_pid');
+        if (!playerId) { playerId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 10000); localStorage.setItem('cookieClicker_pid', playerId); }
+        var onlineLeaders = new Array(), lastSyncTime = 0, lbStream = null;
+
+        var worlds = {
+            normal: { val: 0, totalClicks: 0, clickPower: 1, cps: 0, bonusClick: 0, frenzyTime: 0, frenzyCooldown: 0, unit: 'печенек', short: 'печ.', shopName: 'Магазин улучшений', upgrades: new Array() },
+            xmas: { val: 0, totalClicks: 0, clickPower: 1, cps: 0, bonusClick: 0, frenzyTime: 0, frenzyCooldown: 0, unit: 'леденцов', short: 'лед.', shopName: 'Магазин Леденцов', upgrades: new Array() }
+        };
+        var usedFrenzy = false, sfxOn = true, sfxVol = 0.7, musVol = 0.6, loopTrack = false;
+        var eqStyle = 'bars', eqCustomColor = '#ff9800', currentThemeClass = '';
+        var audioCtx = null, analyser = null, musicGainNode = null, sfxGainNode = null, mediaSourceLinked = false;
+        var activeTimer = null, stepIdx = 0, activeTrackId = '', customFilesList = new Array(), pendingSkinImg = '';
+
+        var chords = [[261.6, 329.6, 392.0, 493.9], [220.0, 261.6, 329.6, 392.0], [174.6, 220.0, 261.6, 349.2], [196.0, 246.9, 293.7, 392.0]];
+        var xmasChords = [[523.25, 659.25, 783.99, 1046.5], [440.0, 523.25, 659.25, 987.77], [349.23, 440.0, 523.25, 783.99], [392.0, 493.88, 587.33, 880.0]];
+        var xmasChordsPhase2 = [[523.25, 659.25, 783.99, 1046.5, 1318.5], [587.33, 698.46, 880.0, 1174.66, 1396.9], [392.0, 493.88, 587.33, 987.77, 1174.66], [523.25, 659.25, 783.99, 1046.5, 1567.98]];
+        var kaiBeats = [
+            { id: 'kai1', title: 'Kai Angel — IM NOT YOURS', bass: [55, 55, 65.4, 49], lead: [220, 261.6, 329.6, 246.9], speed: 240 },
+            { id: 'kai2', title: 'Kai Angel — LIPSTICK', bass: [49, 49, 58.3, 43.6], lead: [196, 233.1, 293.7, 220], speed: 210 },
+            { id: 'kai3', title: 'Kai Angel — WELCOME TO FOREVER', bass: [65.4, 65.4, 73.4, 55], lead: [261.6, 311.1, 392, 293.7], speed: 230 },
+            { id: 'kai4', title: 'Kai Angel — PARADISE', bass: [43.6, 43.6, 51.9, 41.2], lead: [174.6, 207.7, 261.6, 196], speed: 250 }
+        ];
+        var megaNotes = [293.7, 293.7, 587.3, 0, 440, 0, 0, 415.3, 0, 392, 0, 349.2, 0, 293.7, 349.2, 392, 261.6, 261.6, 587.3, 0, 440, 0, 0, 415.3, 0, 392, 0, 349.2, 0, 293.7, 349.2, 392];
+        var bigShotNotes = [329.6, 0, 329.6, 392, 493.9, 0, 440, 392, 329.6, 0, 293.7, 329.6, 392, 0, 0, 0, 349.2, 0, 349.2, 440, 523.3, 0, 493.9, 440, 392, 0, 329.6, 293.7, 329.6, 0, 0, 0];
+        var jingleNotes = [329.6, 329.6, 329.6, 0, 329.6, 329.6, 329.6, 0, 329.6, 392.0, 261.6, 293.7, 329.6, 0, 0, 0, 349.2, 349.2, 349.2, 349.2, 349.2, 329.6, 329.6, 329.6, 329.6, 293.7, 293.7, 329.6, 293.7, 0, 392.0, 0];
+        var elochkaNotes = [261.6, 440.0, 440.0, 392.0, 440.0, 349.2, 261.6, 261.6, 261.6, 440.0, 440.0, 466.2, 392.0, 523.3, 0, 0, 523.3, 293.7, 293.7, 466.2, 466.2, 440.0, 392.0, 349.2, 261.6, 440.0, 440.0, 392.0, 440.0, 349.2, 0, 0];
+        var defNormalUpg = [
+            { icon: '👆', name: 'Усиленный клик', desc: '+1 за клик', baseCost: 15, cost: 15, count: 0, type: 'click', power: 1 },
+            { icon: '🤖', name: 'Автокликер', desc: '+1 в сек', baseCost: 50, cost: 50, count: 0, type: 'cps', power: 1 },
+            { icon: '👵', name: 'Бабуля', desc: '+5 в сек', baseCost: 250, cost: 250, count: 0, type: 'cps', power: 5 },
+            { icon: '🏪', name: 'Пекарня', desc: '+20 в сек', baseCost: 1100, cost: 1100, count: 0, type: 'cps', power: 20 },
+            { icon: '🏭', name: 'Фабрика', desc: '+100 в сек', baseCost: 5000, cost: 5000, count: 0, type: 'cps', power: 100 },
+            { icon: '✨', name: 'Золотая скалка', desc: '+25 за клик', baseCost: 15000, cost: 15000, count: 0, type: 'click', power: 25 },
+            { icon: '⛏️', name: 'Шахта шоколада', desc: '+500 в сек', baseCost: 40000, cost: 40000, count: 0, type: 'cps', power: 500 },
+            { icon: '🌀', name: 'Печенье-портал', desc: '+2 500 в сек', baseCost: 180000, cost: 180000, count: 0, type: 'cps', power: 2500 },
+            { icon: '⏳', name: 'Машина времени', desc: '+12 000 в сек', baseCost: 850000, cost: 850000, count: 0, type: 'cps', power: 12000 }
+        ];
+        var defXmasUpg = [
+            { icon: '🍬', name: 'Мятная глазурь', desc: '+1 леденец за клик', baseCost: 15, cost: 15, count: 0, type: 'click', power: 1 },
+            { icon: '🧝', name: 'Эльф-помощник', desc: '+1 леденец в сек', baseCost: 50, cost: 50, count: 0, type: 'cps', power: 1 },
+            { icon: '⛄', name: 'Снеговик-кондитер', desc: '+6 леденцов в сек', baseCost: 260, cost: 260, count: 0, type: 'cps', power: 6 },
+            { icon: '❄️', name: 'Сахарная метель', desc: '+20 леденцов за клик', baseCost: 900, cost: 900, count: 0, type: 'click', power: 20 },
+            { icon: '🎅', name: 'Мастерская Санты', desc: '+55 леденцов в сек', baseCost: 2500, cost: 2500, count: 0, type: 'cps', power: 55 },
+            { icon: '🚂', name: 'Северный экспресс', desc: '+300 леденцов в сек', baseCost: 14000, cost: 14000, count: 0, type: 'cps', power: 300 },
+            { icon: '🦌', name: 'Упряжка оленей', desc: '+250 леденцов за клик', baseCost: 65000, cost: 65000, count: 0, type: 'click', power: 250 },
+            { icon: '🎄', name: 'Главная Ёлка', desc: '+2 200 леденцов в сек', baseCost: 280000, cost: 280000, count: 0, type: 'cps', power: 2200 },
+            { icon: '🧊', name: 'Ледяной дворец', desc: '+15 000 леденцов в сек', baseCost: 1500000, cost: 1500000, count: 0, type: 'cps', power: 15000 },
+            { icon: '🔔', name: 'Хрустальный звон', desc: '+5 000 леденцов за клик', baseCost: 8500000, cost: 8500000, count: 0, type: 'click', power: 5000 },
+            { icon: '🌌', name: 'Северное сияние', desc: '+95 000 леденцов в сек', baseCost: 45000000, cost: 45000000, count: 0, type: 'cps', power: 95000 },
+            { icon: '🌟', name: 'Звезда Нового года', desc: '+650 000 леденцов в сек', baseCost: 320000000, cost: 320000000, count: 0, type: 'cps', power: 650000 }
+        ];
+        worlds.normal.upgrades = JSON.parse(JSON.stringify(defNormalUpg));
+        worlds.xmas.upgrades = JSON.parse(JSON.stringify(defXmasUpg));
+
+        var normalSkinShopItems = [
+            { id: 'mint', name: 'Скин «Мятная»', desc: 'Освежающая мятная печенька', cost: 250000, preview: 'p-mint' },
+            { id: 'ruby', name: 'Скин «Рубиновая»', desc: 'Драгоценная красная глазурь', cost: 15000000, preview: 'p-ruby' },
+            { id: 'cosmic', name: 'Скин «Космическая»', desc: 'Галактическое сияние крошек', cost: 450000000, preview: 'p-cosmic' }
+        ];
+
+        var eventItems = [
+            { id: 'ev_theme', phase: 1, name: 'Стиль «Новый год»', desc: 'Зимняя тема со снегом (Фаза 1)', cost: 2500000, bought: false, frame: 'gold-frame', preview: 'p-snow', icon: '🎄' },
+            { id: 'ev_snow', phase: 1, name: 'Скин «Снежинка»', desc: 'Резная ледяная снежинка (Фаза 1)', cost: 25000000, bought: false, frame: 'gold-frame', preview: 'p-snow', icon: '❄' },
+            { id: 'ev_santa', phase: 1, name: 'Скин «Санта»', desc: 'Праздничный скин Санты (Фаза 1)', cost: 250000000, bought: false, frame: 'gold-frame', preview: 'p-santa', icon: '🎅' },
+            { id: 'ev_bauble', phase: 2, name: 'Скин «Ёлочный шар»', desc: 'Стеклянный шар с золотой короной (Фаза 2)', cost: 500000000, bought: false, frame: 'gold-frame', preview: 'p-bauble', icon: '🔮' },
+            { id: 'ev_ginger', phase: 2, name: 'Скин «Пряничный»', desc: 'Имбирный пряник с глазурью (Фаза 2)', cost: 4500000000, bought: false, frame: 'gold-frame', preview: 'p-ginger', icon: '🍪' },
+            { id: 'ev_star', phase: 2, name: 'Скин «Звезда на ёлку»', desc: 'Сияющая золотая верхушка ёлки (Фаза 2)', cost: 35000000000, bought: false, frame: 'gold-frame', preview: 'p-star', icon: '🌟' },
+            { id: 'ev_2027', phase: 0, name: 'Скин «2026-2027»', desc: 'Главная награда! 12 дек. превратится в 3D-шар!', cost: 1500000000, bought: false, frame: 'rainbow-frame', preview: 'p-2027', icon: '26-27' }
+        ];
+
+        var achievements = [
+            { title: 'Первый укус', desc: 'Кликнуть 1 раз', done: false, check: function() { return worlds.normal.totalClicks + worlds.xmas.totalClicks >= 1; } },
+            { title: 'Неутомимый палец', desc: 'Сделать 100 кликов', done: false, check: function() { return worlds.normal.totalClicks + worlds.xmas.totalClicks >= 100; } },
+            { title: 'Спринтер', desc: 'Сделать 1 000 кликов', done: false, check: function() { return worlds.normal.totalClicks + worlds.xmas.totalClicks >= 1000; } },
+            { title: 'Сладкий запас', desc: 'Накопить 1 000 печенек', done: false, check: function() { return isInf || worlds.normal.val >= 1000; } },
+            { title: 'Печеньковый магнат', desc: 'Накопить 100 000 печенек', done: false, check: function() { return isInf || worlds.normal.val >= 100000; } },
+            { title: 'Миллионер', desc: 'Накопить 1 000 000 печенек', done: false, check: function() { return isInf || worlds.normal.val >= 1000000; } },
+            { title: 'Печеньковый бог', desc: 'Накопить 1 млрд печенек (Скин «Божественная»)', done: false, check: function() { return isInf || worlds.normal.val >= 1000000000; } },
+            { title: 'Зимняя сказка', desc: 'Накопить 1 000 новогодних леденцов', done: false, check: function() { return isInf || worlds.xmas.val >= 1000; } },
+            { title: 'Бизнесмен', desc: 'Купить 10 улучшений', done: false, check: function() { return worlds.normal.upgrades.reduce(function(s, u) { return s + u.count; }, 0) >= 10; } },
+            { title: 'Лихорадка!', desc: 'Активировать буст Лихорадка x2', done: false, check: function() { return usedFrenzy; } },
+            { title: 'Решимость', desc: 'Открыть Undertale или Deltarune', done: false, check: function() { return unlocked.ut || unlocked.dr; } },
+            { title: 'Shh...!', desc: 'Открыть кассету Kai Angel', done: false, check: function() { return unlocked.kai; } }
+        ];
+        var cookiesEl = document.getElementById('cookies'), cpsEl = document.getElementById('cps'), cpcEl = document.getElementById('cpc');
+        var cookieBtn = document.getElementById('cookie'), shopEl = document.getElementById('shop'), resetBtn = document.getElementById('resetBtn');
+        var cheatInput = document.getElementById('cheatInput'), cheatBtn = document.getElementById('cheatBtn'), cheatMsg = document.getElementById('cheatMsg');
+        var playerTracksEl = document.getElementById('playerTracks'), localAudio = document.getElementById('localAudio'), nowPlayingEl = document.getElementById('nowPlaying');
+        var frenzyBtn = document.getElementById('frenzyBtn');
+
+        document.querySelectorAll('.sec-toggle-btn').forEach(function(btn) {
+            btn.onclick = function() { var sec = document.getElementById(btn.getAttribute('data-target')); if (sec) sec.classList.toggle('panel-closed'); };
+        });
+        document.querySelectorAll('.sec-head').forEach(function(head) {
+            head.onclick = function() {
+                var body = document.getElementById(head.getAttribute('data-collapse')), tBtn = head.querySelector('.toggle-sec');
+                if (body) { var isHidden = body.classList.toggle('hidden'); if (tBtn) tBtn.textContent = isHidden ? 'Развернуть' : 'Свернуть'; }
+            };
+        });
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                analyser = audioCtx.createAnalyser(); analyser.fftSize = 64;
+                musicGainNode = audioCtx.createGain(); musicGainNode.gain.value = musVol;
+                sfxGainNode = audioCtx.createGain(); sfxGainNode.gain.value = sfxVol;
+                musicGainNode.connect(analyser); analyser.connect(audioCtx.destination);
+                sfxGainNode.connect(audioCtx.destination);
+            }
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            if (!mediaSourceLinked) { try { var src = audioCtx.createMediaElementSource(localAudio); src.connect(musicGainNode); mediaSourceLinked = true; } catch(e) {} }
+        }
+        function playTone(freq, type, dur, vol, isMusic) {
+            if (!freq) return; initAudio();
+            var t = audioCtx.currentTime, osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+            osc.type = type; osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(vol, t); gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+            osc.connect(gain); gain.connect(isMusic ? musicGainNode : sfxGainNode); osc.start(t); osc.stop(t + dur);
+        }
+        function stopMusic() {
+            if (activeTimer) { clearInterval(activeTimer); activeTimer = null; }
+            activeTrackId = ''; localAudio.onended = null; localAudio.pause();
+            try { localAudio.currentTime = 0; } catch(e) {}
+            localAudio.removeAttribute('src'); localAudio.load(); localAudio.style.display = 'none';
+            nowPlayingEl.textContent = 'Плеер: ничего не играет'; renderPlaylist();
+        }
+        function playTrack(id) {
+            stopMusic(); initAudio(); activeTrackId = id;
+            if (id === 'ambient') {
+                nowPlayingEl.textContent = 'Играет: Расслабляющий эмбиент';
+                var runAmb = function() { chords[stepIdx % chords.length].forEach(function(f) { playTone(f, 'sine', 3.4, 0.06, true); }); stepIdx++; };
+                runAmb(); activeTimer = setInterval(runAmb, 3500);
+            } else if (id === 'xmas_amb') {
+                var p2 = isPhase2();
+                nowPlayingEl.textContent = p2 ? 'Играет: Волшебный новогодний оркестр ✨' : 'Играет: Зимний эмбиент ❄️';
+                var runXmas = function() {
+                    var bank = isPhase2() ? xmasChordsPhase2 : xmasChords;
+                    var ch = bank[stepIdx % bank.length];
+                    ch.forEach(function(f, idx) {
+                        setTimeout(function() {
+                            if (activeTrackId === 'xmas_amb') {
+                                playTone(f, isPhase2() ? 'sine' : 'triangle', 2.8, 0.055, true);
+                                if (isPhase2() && idx === ch.length - 1) playTone(f * 2, 'sine', 0.45, 0.035, true);
+                            }
+                        }, idx * 170);
+                    });
+                    stepIdx++;
+                };
+                runXmas(); activeTimer = setInterval(runXmas, 3000);
+            } else if (id === 'jingle') {
+                nowPlayingEl.textContent = 'Играет: Jingle Bells 🔔';
+                localAudio.src = 'https://wikimedia.org';
+                localAudio.loop = loopTrack; localAudio.style.display = 'block';
+                localAudio.play().catch(function() {
+                    if (activeTrackId !== 'jingle') return;
+                    localAudio.style.display = 'none'; stepIdx = 0;
+                    activeTimer = setInterval(function() {
+                        if (stepIdx >= jingleNotes.length) { if (loopTrack) stepIdx = 0; else { stopMusic(); return; } }
+                        var n = jingleNotes[stepIdx]; if (n > 0) { playTone(n, 'triangle', 0.22, 0.16, true); playTone(n * 2, 'sine', 0.12, 0.05, true); } stepIdx++;
+                    }, 220);
+                });
+                localAudio.onended = function() { if (!loopTrack) stopMusic(); };
+            } else if (id === 'elochka') {
+                nowPlayingEl.textContent = 'Играет: В лесу родилась ёлочка 🎄'; stepIdx = 0;
+                activeTimer = setInterval(function() {
+                    if (stepIdx >= elochkaNotes.length) { if (loopTrack) stepIdx = 0; else { stopMusic(); return; } }
+                    var n = elochkaNotes[stepIdx]; if (n > 0) { playTone(n, 'sine', 0.28, 0.18, true); if (stepIdx % 2 === 0) playTone(n / 2, 'triangle', 0.3, 0.08, true); } stepIdx++;
+                }, 280);
+            } else if (id === 'ut') {
+                nowPlayingEl.textContent = 'Играет: UNDERTALE — Megalovania'; stepIdx = 0;
+                activeTimer = setInterval(function() {
+                    if (stepIdx >= megaNotes.length) { if (loopTrack) stepIdx = 0; else { stopMusic(); return; } }
+                    var n = megaNotes[stepIdx]; if (n > 0) { playTone(n, 'square', 0.14, 0.14, true); if (stepIdx % 4 === 0) playTone(n / 2, 'triangle', 0.22, 0.15, true); } stepIdx++;
+                }, 125);
+            } else if (id === 'dr') {
+                nowPlayingEl.textContent = 'Играет: DELTARUNE — BIG SHOT'; stepIdx = 0;
+                activeTimer = setInterval(function() {
+                    if (stepIdx >= bigShotNotes.length) { if (loopTrack) stepIdx = 0; else { stopMusic(); return; } }
+                    var n = bigShotNotes[stepIdx]; if (n > 0) { playTone(n, 'sawtooth', 0.14, 0.14, true); if (stepIdx % 4 === 0) playTone(n / 2, 'triangle', 0.22, 0.15, true); } stepIdx++;
+                }, 130);
+            } else if (id.indexOf('kai') === 0) {
+                var b = kaiBeats.find(function(x) { return x.id === id; });
+                if (b) {
+                    nowPlayingEl.textContent = 'Играет: ' + b.title; stepIdx = 0;
+                    activeTimer = setInterval(function() {
+                        if (!loopTrack && stepIdx >= 32) { stopMusic(); return; }
+                        var i = stepIdx % 4; if (stepIdx % 2 === 0) playTone(b.bass[i], 'sawtooth', 0.35, 0.2, true);
+                        playTone(b.lead[(stepIdx * 3) % 4] * (stepIdx % 8 === 0 ? 2 : 1), 'square', 0.18, 0.08, true); stepIdx++;
+                    }, b.speed);
+                }
+            } else if (id.indexOf('file_') === 0) {
+                var fIdx = Number(id.split('_')[1]), file = customFilesList[fIdx];
+                if (file) { nowPlayingEl.textContent = 'Играет: ' + file.name; localAudio.src = URL.createObjectURL(file); localAudio.loop = loopTrack; localAudio.style.display = 'block'; localAudio.play(); localAudio.onended = function() { if (!loopTrack) stopMusic(); }; }
+            }
+            renderPlaylist();
+        }
+        function renderPlaylist() {
+            playerTracksEl.innerHTML = '';
+            var list = [{ id: 'ambient', title: 'Эмбиент' }, { id: 'xmas_amb', title: isPhase2() ? 'Новогодний оркестр ✨' : 'Зимний эмбиент ❄️' }, { id: 'jingle', title: 'Jingle Bells 🔔' }, { id: 'elochka', title: 'В лесу родилась ёлочка 🎄' }];
+            if (unlocked.kai) kaiBeats.forEach(function(b) { list.push({ id: b.id, title: b.title }); });
+            if (unlocked.ut) list.push({ id: 'ut', title: 'UNDERTALE: Megalovania' });
+            if (unlocked.dr) list.push({ id: 'dr', title: 'DELTARUNE: BIG SHOT' });
+            customFilesList.forEach(function(f, idx) { list.push({ id: 'file_' + idx, title: f.name.replace(/\.[^/.]+$/, '') }); });
+            list.forEach(function(item) { var btn = document.createElement('button'); btn.className = 'track-btn' + (activeTrackId === item.id ? ' active' : ''); btn.textContent = item.title; btn.onclick = function() { playTrack(item.id); }; playerTracksEl.appendChild(btn); });
+        }
+        var eqCanvas = document.getElementById('bgEqualizer'), eqCtx = eqCanvas.getContext('2d');
+        var snowCanvas = document.getElementById('snowCanvas'), snowCtx = snowCanvas.getContext('2d'), flakes = new Array();
+        for (var sf = 0; sf < 55; sf++) flakes.push({ x: Math.random() * 1500, y: Math.random() * 900, r: 1.5 + Math.random() * 3, s: 0.6 + Math.random() * 1.4 });
+        function animBg() {
+            requestAnimationFrame(animBg);
+            if (snowCanvas.width !== window.innerWidth || snowCanvas.height !== window.innerHeight) { snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight; }
+            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+            if (worldMode === 'xmas' || document.body.classList.contains('theme-xmas')) {
+                snowCtx.fillStyle = 'rgba(255,255,255,0.8)';
+                flakes.forEach(function(f) { f.y += f.s; if (f.y > snowCanvas.height) { f.y = -5; f.x = Math.random() * snowCanvas.width; } snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); snowCtx.fill(); });
+            }
+            if (eqCanvas.width !== window.innerWidth) { eqCanvas.width = window.innerWidth; eqCanvas.height = 220; }
+            eqCtx.clearRect(0, 0, eqCanvas.width, eqCanvas.height);
+            if (eqStyle === 'off' || !analyser) return;
+            var data = new Uint8Array(analyser.frequencyBinCount); analyser.getByteFrequencyData(data);
+            var bars = 32, barW = eqCanvas.width / bars; eqCtx.fillStyle = eqCustomColor; eqCtx.strokeStyle = eqCustomColor; eqCtx.lineWidth = 3;
+            if (eqStyle === 'wave') {
+                eqCtx.beginPath();
+                for (var i = 0; i < bars; i++) { var y = eqCanvas.height - ((data[i] || 0) / 255) * 180 - 10; if (i === 0) eqCtx.moveTo(0, y); else eqCtx.lineTo(i * barW + barW / 2, y); }
+                eqCtx.stroke();
+            } else {
+                for (var j = 0; j < bars; j++) {
+                    var h = ((data[j] || 0) / 255) * 180;
+                    if (eqStyle === 'bars') eqCtx.fillRect(j * barW + 2, eqCanvas.height - h, barW - 4, h);
+                    else if (eqStyle === 'mirror') eqCtx.fillRect(j * barW + 2, (eqCanvas.height - h) / 2, barW - 4, h);
+                    else if (eqStyle === 'dots') { eqCtx.beginPath(); eqCtx.arc(j * barW + barW / 2, eqCanvas.height - h - 10, 6, 0, Math.PI * 2); eqCtx.fill(); }
+                }
+            }
+        }
+        animBg();
+        document.getElementById('sfxCheck').onchange = function() { sfxOn = this.checked; };
+        document.getElementById('sfxVol').oninput = function() { sfxVol = Number(this.value); if (sfxGainNode) sfxGainNode.gain.value = sfxVol; };
+        document.getElementById('musVol').oninput = function() { musVol = Number(this.value); if (musicGainNode) musicGainNode.gain.value = musVol; };
+        document.getElementById('loopCheck').onchange = function() { loopTrack = this.checked; localAudio.loop = loopTrack; };
+        document.getElementById('stopMusicBtn').onclick = stopMusic;
+        document.getElementById('mp3Upload').onchange = function(e) { if (e.target.files.length) { customFilesList = customFilesList.concat(Array.from(e.target.files)); renderPlaylist(); playTrack('file_' + (customFilesList.length - e.target.files.length)); } };
+
+        function bindThemeBtns() {
+            document.querySelectorAll('.theme-opt').forEach(function(btn) {
+                btn.onclick = function() {
+                    document.querySelectorAll('.theme-opt').forEach(function(b) { b.classList.remove('active'); });
+                    btn.classList.add('active'); currentThemeClass = btn.getAttribute('data-theme');
+                    document.body.classList.remove('theme-cyber', 'theme-neon', 'theme-space', 'theme-emerald', 'theme-xmas', 'kai-mode', 'ut-mode');
+                    if (currentThemeClass) document.body.classList.add(currentThemeClass);
+                    var col = btn.getAttribute('data-color'); if (col) { eqCustomColor = col; document.getElementById('eqColorPicker').value = col; }
+                    saveGame();
+                };
+            });
+        }
+        bindThemeBtns();
+        document.querySelectorAll('.eq-opt').forEach(function(btn) { btn.onclick = function() { document.querySelectorAll('.eq-opt').forEach(function(b) { b.classList.remove('active'); }); btn.classList.add('active'); eqStyle = btn.getAttribute('data-eq'); }; });
+        document.getElementById('eqColorPicker').oninput = function() { eqCustomColor = this.value; };
+        document.getElementById('newSkinImg').onchange = function(e) { if (e.target.files[0]) pendingSkinImg = URL.createObjectURL(e.target.files[0]); };
+        document.getElementById('saveCustomSkinBtn').onclick = function() {
+            var nm = document.getElementById('newSkinName').value.trim() || ('Скин #' + (skins.length + 1));
+            var baseCol = document.getElementById('newSkinBase').value, chipCol = document.getElementById('newSkinChip').value, noChips = document.getElementById('newSkinNoChips').checked;
+            var newId = 'custom_' + Date.now();
+            skins.push({ id: newId, name: nm, cls: '', secret: false, custom: { base: baseCol, chip: chipCol, noChips: noChips, img: pendingSkinImg } });
+            pendingSkinImg = ''; document.getElementById('newSkinName').value = ''; setSkin(newId);
+        };
+
+        var skins = [
+            { id: 'classic', name: 'Классика', cls: '', secret: false }, { id: 'lava', name: 'Огненная', cls: 'skin-lava', secret: false },
+            { id: 'gold', name: 'Золотая', cls: 'skin-gold', secret: false }, { id: 'mint', name: 'Мятная', cls: 'skin-mint', secret: true },
+            { id: 'ruby', name: 'Рубиновая', cls: 'skin-ruby', secret: true }, { id: 'cosmic', name: 'Космическая', cls: 'skin-cosmic', secret: true },
+            { id: 'god', name: 'Божественная', cls: 'skin-god', secret: true, frame: 'gold-frame' },
+            { id: 'snow', name: 'Снежинка', cls: 'skin-snow', secret: true, frame: 'gold-frame' },
+            { id: 'santa', name: 'Санта', cls: 'skin-santa', secret: true, frame: 'gold-frame' },
+            { id: 'bauble', name: 'Ёлочный шар', cls: 'skin-bauble', secret: true, frame: 'gold-frame' },
+            { id: 'ginger', name: 'Пряничный', cls: 'skin-ginger', secret: true, frame: 'gold-frame' },
+            { id: 'star', name: 'Звезда на ёлку', cls: 'skin-star', secret: true, frame: 'gold-frame' },
+            { id: 'ny2027', name: '2026-2027', cls: 'skin-2027', secret: true, frame: 'rainbow-frame' },
+            { id: 'kai', name: 'Kai Angel', cls: 'skin-kai', secret: true }, { id: 'verity', name: 'Verity', cls: 'skin-verity', secret: true },
+            { id: 'ut', name: 'Undertale', cls: 'skin-ut', secret: true }, { id: 'dr', name: 'Deltarune', cls: 'skin-dr', secret: true }
+        ];
+        var currentSkin = 'classic', unlocked = { mint: false, ruby: false, cosmic: false, god: false, snow: false, santa: false, bauble: false, ginger: false, star: false, ny2027: false, kai: false, verity: false, ut: false, dr: false };
+        function addXmasThemeBtn() {
+            if (document.querySelector('.theme-opt[data-theme="theme-xmas"]')) return;
+            var tb = document.createElement('button'); tb.className = 'skin-btn theme-opt gold-frame';
+            tb.setAttribute('data-theme', 'theme-xmas'); tb.setAttribute('data-color', '#80deea'); tb.textContent = 'Новый год';
+            document.getElementById('themeBtnRow').appendChild(tb); bindThemeBtns();
+        }
+        function saveGame() {
+            try {
+                var data = {
+                    playerName: playerName, normalVal: worlds.normal.val, normalClicks: worlds.normal.totalClicks, normalBonus: worlds.normal.bonusClick,
+                    normalUpg: worlds.normal.upgrades.map(function(u) { return u.count; }),
+                    xmasVal: worlds.xmas.val, xmasClicks: worlds.xmas.totalClicks, xmasBonus: worlds.xmas.bonusClick,
+                    xmasUpg: worlds.xmas.upgrades.map(function(u) { return u.count; }),
+                    unlocked: unlocked, currentSkin: currentSkin, currentThemeClass: currentThemeClass,
+                    boughtEvents: eventItems.filter(function(i) { return i.bought; }).map(function(i) { return i.id; }),
+                    doneAch: achievements.map(function(a) { return a.done; }), usedFrenzy: usedFrenzy,
+                    customSkins: skins.filter(function(s) { return s.custom && !s.custom.img; })
+                };
+                localStorage.setItem('cookieClicker_saveData', JSON.stringify(data));
+            } catch(e) {}
+        }
+        function loadGame() {
+            try {
+                var raw = localStorage.getItem('cookieClicker_saveData'); if (!raw) return;
+                var d = JSON.parse(raw);
+                if (d.playerName) { playerName = d.playerName; document.getElementById('playerNameInput').value = playerName; }
+                worlds.normal.val = d.normalVal || 0; worlds.normal.totalClicks = d.normalClicks || 0; worlds.normal.bonusClick = d.normalBonus || 0;
+                if (d.normalUpg) worlds.normal.upgrades.forEach(function(u, i) { u.count = d.normalUpg[i] || 0; u.cost = Math.ceil(u.baseCost * Math.pow(1.15, u.count)); });
+                worlds.xmas.val = d.xmasVal || 0; worlds.xmas.totalClicks = d.xmasClicks || 0; worlds.xmas.bonusClick = d.xmasBonus || 0;
+                if (d.xmasUpg) worlds.xmas.upgrades.forEach(function(u, i) { u.count = d.xmasUpg[i] || 0; u.cost = Math.ceil(u.baseCost * Math.pow(1.15, u.count)); });
+                if (d.unlocked) Object.keys(d.unlocked).forEach(function(k) { if (d.unlocked[k]) unlocked[k] = true; });
+                if (d.boughtEvents) eventItems.forEach(function(it) { if (d.boughtEvents.indexOf(it.id) !== -1) it.bought = true; });
+                if (unlocked.ev_theme || eventItems[0].bought) addXmasThemeBtn();
+                if (d.doneAch) achievements.forEach(function(a, i) { a.done = !!d.doneAch[i]; });
+                if (d.customSkins) d.customSkins.forEach(function(cs) { skins.push(cs); });
+                usedFrenzy = !!d.usedFrenzy;
+                if (d.currentThemeClass) { currentThemeClass = d.currentThemeClass; document.body.classList.add(currentThemeClass); }
+                if (d.currentSkin) currentSkin = d.currentSkin;
+            } catch(e) {}
+        }
+        function deleteCustomSkin(id) { skins = skins.filter(function(s) { return s.id !== id; }); if (currentSkin === id) setSkin('classic'); else { renderSkins(); saveGame(); } }
+        function setSkin(id) {
+            if (worldMode === 'xmas') return;
+            currentSkin = id;
+            var s = skins.find(function(x) { return x.id === id; });
+            cookieBtn.className = s ? s.cls : ''; cookieBtn.style.background = ''; cookieBtn.style.backgroundImage = '';
+            var chips = cookieBtn.querySelectorAll('.chip'); chips.forEach(function(ch) { ch.style.display = ''; ch.style.background = ''; });
+            var emArt = document.getElementById('centerEmojiArt');
+            if (emArt) {
+                if (id === 'snow') emArt.textContent = '❄';
+                else if (id === 'bauble') emArt.textContent = '🎄';
+                else if (id === 'ginger') emArt.textContent = '🍪';
+                else if (id === 'star') emArt.textContent = '🌟';
+            }
+            if (id === 'ny2027' && isPhase2()) cookieBtn.classList.add('evolved');
+            if (s && s.custom) {
+                if (s.custom.img) { cookieBtn.style.backgroundImage = 'url(' + s.custom.img + ')'; chips.forEach(function(ch) { ch.style.display = 'none'; }); }
+                else { cookieBtn.style.background = s.custom.base; chips.forEach(function(ch) { ch.style.display = s.custom.noChips ? 'none' : 'block'; ch.style.background = s.custom.chip; }); }
+            }
+            document.body.classList.toggle('ut-mode', id === 'ut' || id === 'dr');
+            document.body.classList.toggle('ny2027-mode', id === 'ny2027');
+            if (id === 'ny2027') {
+                eqStyle = 'mirror'; eqCustomColor = '#00f5d4'; document.getElementById('eqColorPicker').value = '#00f5d4';
+                document.querySelectorAll('.eq-opt').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-eq') === 'mirror'); });
+            }
+            renderSkins(); saveGame();
+        }
+        function makeSkinPreview(id, customObj, overrideCls, overrideTxt) {
+            var p = document.createElement('div');
+            var map = { lava: 'p-lava', gold: 'p-gold', mint: 'p-mint', ruby: 'p-ruby', cosmic: 'p-cosmic', god: 'p-god', snow: 'p-snow', santa: 'p-santa', bauble: 'p-bauble', ginger: 'p-ginger', star: 'p-star', ny2027: 'p-2027', kai: 'p-kai', verity: 'p-verity', ut: 'p-ut', dr: 'p-dr' };
+            p.className = 'skin-preview ' + (overrideCls || map[id] || '');
+            if (overrideTxt) p.textContent = overrideTxt;
+            else if (id === 'snow') p.textContent = '❄';
+            else if (id === 'bauble') p.textContent = '🔮';
+            else if (id === 'ginger') p.textContent = '🍪';
+            else if (id === 'star') p.textContent = '🌟';
+            else if (id === 'ny2027') p.textContent = isPhase2() ? '🔮27' : '26-27';
+            else if (id === 'verity') p.textContent = ':)';
+            else if (id === 'ut') p.textContent = '♥';
+            else if (id === 'dr') p.textContent = '$$';
+            if (customObj) {
+                if (customObj.img) { p.style.backgroundImage = 'url(' + customObj.img + ')'; p.style.backgroundSize = 'cover'; }
+                else { p.style.background = customObj.base; }
+            }
+            return p;
+        }
+        function renderSkins() {
+            var bar = document.getElementById('skinBar'); if (!bar) return;
+            bar.innerHTML = ''; var count = 0;
+            skins.forEach(function(s) {
+                if (s.secret && !unlocked[s.id]) return;
+                count++;
+                var card = document.createElement('div');
+                card.className = 'inv-card' + (currentSkin === s.id ? ' equipped' : '') + (s.frame ? ' ' + s.frame : '');
+                card.onclick = function() { if (worldMode === 'xmas') { showToast('В новогоднем мире используется Леденец!'); return; } setSkin(s.id); };
+                card.appendChild(makeSkinPreview(s.id, s.custom));
+                var nm = document.createElement('div'); nm.style.fontSize = '0.82rem'; nm.style.fontWeight = 'bold'; nm.textContent = s.name;
+                var st = document.createElement('div'); st.style.fontSize = '0.72rem'; st.style.color = 'var(--accent)'; st.textContent = currentSkin === s.id ? 'Надето ✓' : 'Выбрать';
+                card.appendChild(nm); card.appendChild(st);
+                if (s.custom) {
+                    var del = document.createElement('span'); del.className = 'inv-del'; del.textContent = '×';
+                    del.onclick = function(e) { e.stopPropagation(); deleteCustomSkin(s.id); };
+                    card.appendChild(del);
+                }
+                bar.appendChild(card);
+            });
+            var cntEl = document.getElementById('invCount'); if (cntEl) cntEl.textContent = count;
+        }
+        function switchWorld(mode) {
+            worldMode = mode;
+            document.getElementById('modeNormalBtn').classList.toggle('active', mode === 'normal');
+            document.getElementById('modeXmasBtn').classList.toggle('active', mode === 'xmas');
+            document.body.classList.toggle('xmas-world', mode === 'xmas');
+            if (mode === 'xmas') {
+                document.body.classList.remove('theme-cyber', 'theme-neon', 'theme-space', 'theme-emerald', 'kai-mode', 'ut-mode', 'ny2027-mode');
+                document.body.classList.add('theme-xmas');
+                cookieBtn.className = 'skin-cane'; cookieBtn.style.background = ''; cookieBtn.style.backgroundImage = '';
+                playTrack('xmas_amb'); firstAudioStarted = true;
+            } else {
+                document.body.classList.remove('theme-xmas');
+                if (currentThemeClass) document.body.classList.add(currentThemeClass);
+                setSkin(currentSkin); playTrack('ambient'); firstAudioStarted = true;
+            }
+            recalc(); renderSkins(); renderShop(); updateUI();
+        }
+        document.getElementById('modeNormalBtn').onclick = function() { switchWorld('normal'); };
+        document.getElementById('modeXmasBtn').onclick = function() { switchWorld('xmas'); };
+        document.body.addEventListener('pointerdown', function() {
+            if (!firstAudioStarted && !activeTrackId) { firstAudioStarted = true; playTrack(worldMode === 'xmas' ? 'xmas_amb' : 'ambient'); }
+        }, { once: true });
+        function updateEventTimer() {
+            var box = document.getElementById('eventTimerBox'); if (!box) return;
+            var now = Date.now(), p2 = isPhase2();
+            var target = p2 ? PHASE2_END : PHASE2_START;
+            var diff = Math.max(0, target - now);
+            var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+            var pad = function(n) { return n < 10 ? '0' + n : n; };
+            if (!p2) {
+                box.innerHTML = 'Набор №1 (Ледяная классика) — до смены скинов 12 дек. 00:00: <b>' + d + 'д ' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
+            } else if (diff > 0) {
+                box.innerHTML = 'Набор №2 (Ёлочные игрушки) — до завершения ивента: <b>' + d + 'д ' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
+            } else {
+                box.innerHTML = '<b>Новогодний ивент завершён! Все купленные скины остались в инвентаре.</b>';
+            }
+        }
+        function applyLeadersData(data) {
+            if (!data) return;
+            onlineLeaders = Object.keys(data).filter(function(k) { return data[k] && typeof data[k] === 'object'; }).map(function(k) {
+                return { id: k, name: data[k].name || 'Игрок', score: Number(data[k].score) || 0, isMe: k === playerId };
+            });
+            renderLeaderboard();
+        }
+        function startRealtimeLeaderboard() {
+            if (!FIREBASE_URL || lbStream) return;
+            try {
+                lbStream = new EventSource(FIREBASE_URL + '/leaders.json');
+                lbStream.addEventListener('put', function(e) {
+                    var msg = JSON.parse(e.data);
+                    if (msg.path === '/') { applyLeadersData(msg.data); }
+                    else {
+                        var id = msg.path.replace('/', '');
+                        if (!msg.data) { onlineLeaders = onlineLeaders.filter(function(x) { return x.id !== id; }); }
+                        else {
+                            var found = onlineLeaders.find(function(x) { return x.id === id; });
+                            if (found) { found.name = msg.data.name || 'Игрок'; found.score = Number(msg.data.score) || 0; }
+                            else { onlineLeaders.push({ id: id, name: msg.data.name || 'Игрок', score: Number(msg.data.score) || 0, isMe: id === playerId }); }
+                        }
+                        renderLeaderboard();
+                    }
+                });
+                lbStream.addEventListener('patch', function() { syncLeaderboardOnline(); });
+            } catch(e) {}
+        }
+        function syncLeaderboardOnline() {
+            if (!FIREBASE_URL) return;
+            fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', {
+                method: 'PUT', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: playerName, score: Math.floor(worlds.normal.val), updated: Date.now() })
+            }).catch(function() {});
+        }
+        document.getElementById('saveNameBtn').onclick = function() {
+            var val = document.getElementById('playerNameInput').value.trim();
+            if (val) { playerName = val; saveGame(); syncLeaderboardOnline(); renderLeaderboard(); }
+        };
+        document.getElementById('refreshLbBtn').onclick = function() {
+            var btn = this; btn.disabled = true; btn.textContent = 'Загрузка...'; syncLeaderboardOnline();
+            setTimeout(function() { btn.disabled = false; btn.textContent = 'Обновить 🔄'; showToast('Таблица лидеров обновлена!'); }, 800);
+        };
+        function renderLeaderboard() {
+            var listEl = document.getElementById('lbList'); if (!listEl) return;
+            var all = onlineLeaders.length ? onlineLeaders.slice() : [{ name: playerName, score: Math.floor(worlds.normal.val), isMe: true }];
+            var meItem = all.find(function(x) { return x.isMe; });
+            if (meItem) { meItem.name = playerName; meItem.score = Math.floor(worlds.normal.val); }
+            else all.push({ name: playerName, score: Math.floor(worlds.normal.val), isMe: true });
+            all.sort(function(a, b) { return b.score - a.score; });
+            listEl.innerHTML = '';
+            all.slice(0, 20).forEach(function(item, idx) {
+                var row = document.createElement('div'); row.className = 'lb-row' + (item.isMe ? ' me' : '');
+                var left = document.createElement('span'); left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
+                var right = document.createElement('span'); right.style.color = 'var(--accent)'; right.textContent = item.score.toLocaleString('ru-RU') + ' печ.';
+                row.appendChild(left); row.appendChild(right); listEl.appendChild(row);
+            });
+        }
+        function renderNormalSkinShop() {
+            var grid = document.getElementById('normalSkinShopGrid'); if (!grid) return;
+            grid.innerHTML = '';
+            normalSkinShopItems.forEach(function(item) {
+                var box = document.createElement('div'); box.className = 'ev-item'; box.style.textAlign = 'center';
+                box.appendChild(makeSkinPreview(item.id, null, item.preview));
+                var top = document.createElement('div');
+                var b = document.createElement('b'); b.style.color = 'var(--accent)'; b.textContent = item.name;
+                var p = document.createElement('div'); p.style.fontSize = '0.8rem'; p.style.color = '#d7ccc8'; p.textContent = item.desc;
+                top.appendChild(b); top.appendChild(p);
+                var btn = document.createElement('button'); btn.className = 'mp-btn';
+                if (unlocked[item.id]) { btn.disabled = true; btn.textContent = 'В инвентаре ✓'; }
+                else {
+                    btn.disabled = !isInf && worlds.normal.val < item.cost;
+                    btn.textContent = 'Купить (' + item.cost.toLocaleString('ru-RU') + ' печ.)';
+                    btn.onclick = function() {
+                        if (!isInf && worlds.normal.val < item.cost) return;
+                        if (!isInf) worlds.normal.val -= item.cost;
+                        unlocked[item.id] = true;
+                        if (sfxOn) playTone(659.25, 'sine', 0.2, 0.25, false);
+                        renderSkins(); renderNormalSkinShop(); saveGame(); updateUI();
+                    };
+                }
+                box.appendChild(top); box.appendChild(btn); grid.appendChild(box);
+            });
+        }
+        function renderEventShop() {
+            var grid = document.getElementById('eventShopGrid'); grid.innerHTML = '';
+            var curPhase = isPhase2() ? 2 : 1;
+            eventItems.forEach(function(item) {
+                if (item.phase !== 0 && item.phase !== curPhase) return;
+                var box = document.createElement('div'); box.className = 'ev-item ' + (item.frame || ''); box.style.textAlign = 'center';
+                box.appendChild(makeSkinPreview(item.id, null, item.preview, item.icon));
+                var top = document.createElement('div');
+                var b = document.createElement('b'); b.style.color = 'var(--accent)'; b.textContent = item.name;
+                var p = document.createElement('div'); p.style.fontSize = '0.8rem'; p.style.color = '#d7ccc8'; p.textContent = item.desc;
+                top.appendChild(b); top.appendChild(p);
+                var btn = document.createElement('button'); btn.className = 'mp-btn';
+                if (item.bought) { btn.disabled = true; btn.textContent = 'В инвентаре ✓'; }
+                else {
+                    btn.disabled = !isInf && worlds.xmas.val < item.cost;
+                    btn.textContent = 'Купить (' + item.cost.toLocaleString('ru-RU') + ' лед.)';
+                    btn.onclick = function() {
+                        if (!isInf && worlds.xmas.val < item.cost) return;
+                        if (!isInf) worlds.xmas.val -= item.cost;
+                        item.bought = true;
+                        if (item.id === 'ev_theme') { unlocked.ev_theme = true; addXmasThemeBtn(); }
+                        else if (item.id === 'ev_snow') { unlocked.snow = true; renderSkins(); }
+                        else if (item.id === 'ev_santa') { unlocked.santa = true; renderSkins(); }
+                        else if (item.id === 'ev_bauble') { unlocked.bauble = true; renderSkins(); }
+                        else if (item.id === 'ev_ginger') { unlocked.ginger = true; renderSkins(); }
+                        else if (item.id === 'ev_star') { unlocked.star = true; renderSkins(); }
+                        else if (item.id === 'ev_2027') { unlocked.ny2027 = true; renderSkins(); }
+                        if (sfxOn) playTone(659.25, 'sine', 0.2, 0.25, false);
+                        saveGame(); renderEventShop(); updateUI();
+                    };
+                }
+                box.appendChild(top); box.appendChild(btn); grid.appendChild(box);
+            });
+        }
+        function showToast(title) {
+            var div = document.createElement('div'); div.className = 'ach-toast';
+            var b = document.createElement('b'); b.style.color = 'var(--accent)'; b.textContent = 'Уведомление';
+            div.appendChild(b); div.appendChild(document.createElement('br')); div.appendChild(document.createTextNode(title));
+            document.body.appendChild(div);
+            if (sfxOn) { playTone(587.3, 'sine', 0.12, 0.2, false); playTone(880, 'sine', 0.25, 0.22, false); }
+            setTimeout(function() { div.remove(); }, 3000);
+        }
+        function checkAchievements() {
+            var ch = false;
+            if (!unlocked.god && (isInf || worlds.normal.val >= 1000000000)) { unlocked.god = true; renderSkins(); }
+            achievements.forEach(function(a) { if (!a.done && a.check()) { a.done = true; ch = true; showToast('Достижение: ' + a.title); } });
+            if (ch) { renderAchievements(); saveGame(); }
+        }
+        function renderAchievements() {
+            var grid = document.getElementById('achGrid'), doneCount = 0; grid.innerHTML = '';
+            achievements.forEach(function(a) {
+                if (a.done) doneCount++;
+                var item = document.createElement('div'); item.className = 'ach-item' + (a.done ? ' done' : '');
+                var b = document.createElement('b'); b.textContent = (a.done ? '★ ' : '🔒 ') + a.title;
+                var sp = document.createElement('span'); sp.textContent = a.desc;
+                item.appendChild(b); item.appendChild(sp); grid.appendChild(item);
+            });
+            document.getElementById('achCount').textContent = doneCount; document.getElementById('achTotal').textContent = achievements.length;
+        }
+        function recalc() {
+            var w = worlds[worldMode], baseClick = 1 + w.bonusClick, baseCps = 0;
+            w.upgrades.forEach(function(u) { if (u.type === 'click') baseClick += u.count * u.power; if (u.type === 'cps') baseCps += u.count * u.power; });
+            var mult = w.frenzyTime > 0 ? 2 : 1;
+            w.clickPower = Math.floor(baseClick * mult); w.cps = Math.floor(baseCps * mult);
+        }
+        frenzyBtn.onclick = function() {
+            var w = worlds[worldMode];
+            if (w.frenzyTime > 0 || w.frenzyCooldown > 0) return;
+            if (isInf || w.val >= 500) { if (!isInf) w.val -= 500; w.frenzyTime = 30; usedFrenzy = true; if (sfxOn) playTone(784, 'triangle', 0.25, 0.22, false); recalc(); renderShop(); updateUI(); saveGame(); }
+        };
+        var clickTimes = new Array(), antiCheatLockUntil = 0, lastBlockToast = 0;
+        cookieBtn.onclick = function(e) {
+            var now = Date.now();
+            if (now < antiCheatLockUntil) { if (now - lastBlockToast > 1500) { lastBlockToast = now; showToast('Анти-автокликер! Ждите ' + Math.ceil((antiCheatLockUntil - now) / 1000) + ' сек'); } return; }
+            if (!e || e.isTrusted === false) { antiCheatLockUntil = now + 10000; showToast('Обнаружен скрипт автоклика! Блок 10 сек'); return; }
+            clickTimes.push(now); clickTimes = clickTimes.filter(function(t) { return now - t <= 1000; });
+            if (clickTimes.length > 18) { antiCheatLockUntil = now + 10000; clickTimes = new Array(); showToast('Слишком быстро (>18 кликов/сек)! Блок 10 сек'); return; }
+            if (clickTimes.length >= 10) {
+                var diffs = new Array(); for (var i = 1; i < clickTimes.length; i++) diffs.push(clickTimes[i] - clickTimes[i - 1]);
+                var avg = diffs.reduce(function(a, b) { return a + b; }, 0) / diffs.length;
+                if (Math.max.apply(null, diffs.map(function(d) { return Math.abs(d - avg); })) <= 3) { antiCheatLockUntil = now + 10000; clickTimes = new Array(); showToast('Ровный ритм автокликера! Блок 10 сек'); return; }
+            }
+            var w = worlds[worldMode]; w.totalClicks++; if (!isInf) w.val += w.clickPower;
+            if (sfxOn) {
+                if (currentSkin === 'ny2027' && worldMode === 'normal') { var notes2027 = [523.25, 659.25, 783.99, 1046.5]; playTone(notes2027[w.totalClicks % 4], 'sine', 0.16, 0.22, false); }
+                else { playTone(currentSkin === 'ut' || currentSkin === 'dr' ? 520 : 280 + Math.random() * 90, currentSkin === 'ut' || currentSkin === 'dr' ? 'square' : 'triangle', 0.07, 0.2, false); }
+            }
+            var el = document.createElement('div'); el.className = 'floating-text'; el.textContent = isInf ? '+∞' : '+' + w.clickPower;
+            el.style.left = ((e.clientX || window.innerWidth / 2) - 15) + 'px'; el.style.top = ((e.clientY || window.innerHeight / 2) - 20) + 'px'; document.body.appendChild(el);
+            setTimeout(function() { el.remove(); }, 800); updateUI();
+        };
+        function renderOrbit() {
+            var orbit = document.getElementById('visualOrbit'); if (!orbit) return; orbit.innerHTML = '';
+            var icons = new Array(); worlds[worldMode].upgrades.forEach(function(u) { var c = Math.min(u.count, 4); for (var k = 0; k < c; k++) icons.push(u.icon); });
+            icons = icons.slice(0, 24);
+            icons.forEach(function(ic, idx) { var a = (idx / icons.length) * Math.PI * 2, sp = document.createElement('span'); sp.className = 'orbit-item'; sp.textContent = ic; sp.style.left = (120 + Math.cos(a) * 106) + 'px'; sp.style.top = (120 + Math.sin(a) * 106) + 'px'; orbit.appendChild(sp); });
+        }
+        function buy(i) {
+            var w = worlds[worldMode], u = w.upgrades[i];
+            if (isInf || w.val >= u.cost) { if (!isInf) w.val -= u.cost; u.count++; u.cost = Math.ceil(u.baseCost * Math.pow(1.15, u.count)); if (sfxOn) playTone(523.25, 'sine', 0.15, 0.2, false); recalc(); renderShop(); updateUI(); saveGame(); }
+        }
+        function renderShop() {
+            var w = worlds[worldMode]; document.getElementById('shopTitle').textContent = w.shopName; shopEl.innerHTML = '';
+            w.upgrades.forEach(function(u, i) {
+                var card = document.createElement('div'); card.className = 'upgrade' + (!isInf && w.val < u.cost ? ' disabled' : ''); card.onclick = function() { buy(i); };
+                var left = document.createElement('div'); left.className = 'upg-left';
+                var icBox = document.createElement('div'); icBox.className = 'upg-icon'; icBox.textContent = u.icon;
+                var txtBox = document.createElement('div'); var titleEl = document.createElement('b'); titleEl.style.display = 'block'; titleEl.style.marginBottom = '4px'; titleEl.textContent = u.name;
+                var p = document.createElement('p'); p.textContent = u.desc; txtBox.appendChild(titleEl); txtBox.appendChild(p); left.appendChild(icBox); left.appendChild(txtBox);
+                var right = document.createElement('div'); var c1 = document.createElement('div'); c1.className = 'cost'; c1.textContent = u.cost.toLocaleString('ru-RU') + ' ' + w.short; var c2 = document.createElement('div'); c2.className = 'count'; c2.textContent = u.count; right.appendChild(c1); right.appendChild(c2);
+                card.appendChild(left); card.appendChild(right); shopEl.appendChild(card);
+            });
+            renderOrbit();
+        }
+        function updateUI() {
+            var w = worlds[worldMode], val = isInf ? '∞' : Math.floor(w.val).toLocaleString('ru-RU');
+            cookiesEl.textContent = val; document.getElementById('currencyLabel').textContent = w.unit;
+            cpsEl.textContent = w.cps.toLocaleString('ru-RU'); cpcEl.textContent = w.clickPower.toLocaleString('ru-RU');
+            document.getElementById('candyBal').textContent = isInf ? '∞' : Math.floor(worlds.xmas.val).toLocaleString('ru-RU');
+            if (w.frenzyTime > 0) { frenzyBtn.disabled = true; frenzyBtn.textContent = 'Лихорадка x2: ' + Math.ceil(w.frenzyTime) + ' сек'; }
+            else if (w.frenzyCooldown > 0) { frenzyBtn.disabled = true; frenzyBtn.textContent = 'Перезагрузка: ' + Math.ceil(w.frenzyCooldown) + ' сек'; }
+            else { frenzyBtn.disabled = !isInf && w.val < 500; frenzyBtn.textContent = 'Лихорадка x2 (500 ' + w.short + ')'; }
+            var cards = shopEl.querySelectorAll('.upgrade'); w.upgrades.forEach(function(u, i) { if (cards[i]) cards[i].classList.toggle('disabled', !isInf && w.val < u.cost); });
+            updateEventTimer(); renderNormalSkinShop(); renderEventShop(); renderLeaderboard(); checkAchievements();
+        }
+        function applyCheat() {
+            var code = cheatInput.value.trim().toLowerCase(), text = '';
+            if (code === 'shh...!') { document.body.classList.add('kai-mode'); unlocked.kai = true; if (worldMode === 'normal') setSkin('kai'); renderPlaylist(); playTrack('kai1'); text = 'Kai Angel добавлен в плеер!'; }
+            else if (code === 'verity') { unlocked.verity = true; if (worldMode === 'normal') setSkin('verity'); text = 'Скин Verity активирован!'; }
+            else if (code === 'determination' || code === 'undertale') { unlocked.ut = true; if (worldMode === 'normal') setSkin('ut'); renderPlaylist(); playTrack('ut'); text = 'UNDERTALE добавлен в плеер!'; }
+            else if (code === 'bigshot' || code === 'deltarune') { unlocked.dr = true; if (worldMode === 'normal') setSkin('dr'); renderPlaylist(); playTrack('dr'); text = 'DELTARUNE добавлен в плеер!'; }
+            else { text = 'Неверный код'; cheatMsg.style.color = '#e57373'; }
+            if (text !== 'Неверный код') { cheatMsg.style.color = '#81c784'; recalc(); renderShop(); updateUI(); saveGame(); }
+            cheatMsg.textContent = text; cheatInput.value = ''; setTimeout(function() { cheatMsg.textContent = ''; }, 2500);
+        }
+        cheatBtn.onclick = applyCheat; cheatInput.onkeydown = function(e) { if (e.key === 'Enter') applyCheat(); };
+        resetBtn.onclick = function() {
+            if (!confirm('Вы точно хотите выполнить полный сброс? Все печеньки, леденцы, достижения и купленные скины будут удалены!')) return;
+            localStorage.removeItem('cookieClicker_saveData');
+            isInf = false; usedFrenzy = false;
+            worlds.normal.val = 0; worlds.normal.totalClicks = 0; worlds.normal.bonusClick = 0; worlds.normal.frenzyTime = 0; worlds.normal.frenzyCooldown = 0; worlds.normal.upgrades = JSON.parse(JSON.stringify(defNormalUpg));
+            worlds.xmas.val = 0; worlds.xmas.totalClicks = 0; worlds.xmas.bonusClick = 0; worlds.xmas.frenzyTime = 0; worlds.xmas.frenzyCooldown = 0; worlds.xmas.upgrades = JSON.parse(JSON.stringify(defXmasUpg));
+            unlocked = { mint: false, ruby: false, cosmic: false, god: false, snow: false, santa: false, bauble: false, ginger: false, star: false, ny2027: false, kai: false, verity: false, ut: false, dr: false };
+            skins = skins.filter(function(s) { return !s.custom; });
+            eventItems.forEach(function(it) { it.bought = false; });
+            document.body.classList.remove('kai-mode', 'ut-mode', 'theme-xmas', 'ny2027-mode');
+            stopMusic(); switchWorld('normal'); setSkin('classic'); renderPlaylist(); achievements.forEach(function(a) { a.done = false; });
+            recalc(); renderAchievements(); renderShop(); updateUI();
+        };
+        var saveTick = 0, lastPhaseState = isPhase2();
+        setInterval(function() {
+            var curP2 = isPhase2();
+            if (curP2 !== lastPhaseState) { lastPhaseState = curP2; if (worldMode === 'normal') setSkin(currentSkin); if (activeTrackId === 'xmas_amb') playTrack('xmas_amb'); renderPlaylist(); renderSkins(); }
+            ['normal', 'xmas'].forEach(function(m) {
+                var w = worlds[m];
+                if (w.frenzyTime > 0) { w.frenzyTime = Math.max(0, w.frenzyTime - 0.1); if (w.frenzyTime === 0) { w.frenzyCooldown = 45; if (worldMode === m) recalc(); } }
+                else if (w.frenzyCooldown > 0) w.frenzyCooldown = Math.max(0, w.frenzyCooldown - 0.1);
+                if (!isInf && w.cps > 0) w.val += w.cps / 10;
+            });
+            saveTick++; if (saveTick >= 10) { saveTick = 0; saveGame(); }
+            if (Date.now() - lastSyncTime > 3000) { lastSyncTime = Date.now(); syncLeaderboardOnline(); }
+            updateUI();
+        }, 100);
+        loadGame(); startRealtimeLeaderboard(); setSkin(currentSkin); recalc(); renderPlaylist(); renderSkins(); renderAchievements(); renderShop(); updateUI();
+    </script>
+</body>
+</html>
