@@ -777,9 +777,12 @@
         }
         function syncLeaderboardOnline() {
             if (!FIREBASE_URL) return;
+            var myScore = Math.floor(worlds.normal.val);
+            if (myScore <= 0 && playerName === 'Вы') return;
             fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', {
-                method: 'PUT', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: playerName, score: Math.floor(worlds.normal.val), updated: Date.now() })
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: playerName, score: myScore, updated: Date.now() })
             }).catch(function() {});
         }
         document.getElementById('saveNameBtn').onclick = function() {
@@ -792,17 +795,26 @@
         };
         function renderLeaderboard() {
             var listEl = document.getElementById('lbList'); if (!listEl) return;
-            var all = onlineLeaders.length ? onlineLeaders.slice() : [{ name: playerName, score: Math.floor(worlds.normal.val), isMe: true }];
+            var all = onlineLeaders.filter(function(x) { return x.score > 0 || x.isMe; });
             var meItem = all.find(function(x) { return x.isMe; });
-            if (meItem) { meItem.name = playerName; meItem.score = Math.floor(worlds.normal.val); }
-            else all.push({ name: playerName, score: Math.floor(worlds.normal.val), isMe: true });
+            if (meItem) {
+                meItem.name = playerName;
+                meItem.score = Math.floor(worlds.normal.val);
+            } else {
+                all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), isMe: true });
+            }
             all.sort(function(a, b) { return b.score - a.score; });
             listEl.innerHTML = '';
             all.slice(0, 20).forEach(function(item, idx) {
-                var row = document.createElement('div'); row.className = 'lb-row' + (item.isMe ? ' me' : '');
-                var left = document.createElement('span'); left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
-                var right = document.createElement('span'); right.style.color = 'var(--accent)'; right.textContent = item.score.toLocaleString('ru-RU') + ' печ.';
-                row.appendChild(left); row.appendChild(right); listEl.appendChild(row);
+                var row = document.createElement('div');
+                row.className = 'lb-row' + (item.isMe ? ' me' : '');
+                var left = document.createElement('span');
+                left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
+                var right = document.createElement('span');
+                right.style.color = 'var(--accent)';
+                right.textContent = item.score.toLocaleString('ru-RU') + ' печ.';
+                row.appendChild(left); row.appendChild(right);
+                listEl.appendChild(row);
             });
         }
         function renderNormalSkinShop() {
