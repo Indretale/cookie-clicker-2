@@ -1062,6 +1062,21 @@
                 statusEl.textContent = 'Ошибка отправки. Проверьте интернет.';
             }).finally(function() { btn.disabled = false; });
         };
+        var lastReplyId = localStorage.getItem('cookieClicker_lastReply') || '';
+        function checkAdminReply() {
+            if (!FIREBASE_URL) return;
+            fetch(FIREBASE_URL + '/replies/' + playerId + '.json')
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    if (data && data.text && data.id !== lastReplyId) {
+                        lastReplyId = data.id;
+                        localStorage.setItem('cookieClicker_lastReply', lastReplyId);
+                        alert('🎄 Ответ от администратора:\n\n' + data.text);
+                    }
+                }).catch(function() {});
+        }
+        setInterval(checkAdminReply, 20000);
+        setTimeout(checkAdminReply, 2000);
         loadGame(); startRealtimeLeaderboard(); setSkin(currentSkin); recalc(); renderPlaylist(); renderSkins(); renderAchievements(); renderShop(); updateUI();
     </script>
 </body>
