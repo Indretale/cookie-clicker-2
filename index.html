@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="Бесплатный браузерный Куки Кликер с новогодним ивентом 2026-2027, ежедневными квестами, редкими скинами и живой таблицей лидеров.">
     <title>Куки Кликер — New Year 2026-2027 Release</title>
     <style>
         :root { --bg: #2b1d0e; --card: rgba(0,0,0,0.48); --border: rgba(255,152,0,0.35); --accent: #ff9800; --btn-txt: #1e1207; --radius: 18px; --shadow: 0 8px 24px rgba(0,0,0,0.4); --font: sans-serif; }
@@ -40,12 +41,14 @@
         .mp-input { background: rgba(255,255,255,0.1); border: 1px solid var(--border); color: #fff; padding: 8px 10px; border-radius: 8px; width: 135px; font-size: 0.9rem; user-select: text; }
         .mp-btn { background: var(--accent); border: none; color: var(--btn-txt); font-weight: bold; padding: 8px 14px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.9rem; }
         .mp-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-        .log-list, .lb-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: #e0e0e0; max-height: 220px; overflow-y: auto; }
+        .log-list, .lb-list { display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: #e0e0e0; max-height: 240px; overflow-y: auto; }
         .log-item { background: rgba(255,255,255,0.05); border-left: 3px solid var(--accent); padding: 8px 12px; border-radius: 6px; }
         .log-item b { color: var(--accent); display: block; margin-bottom: 2px; }
+        .q-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.12); border-radius: 6px; overflow: hidden; margin-top: 6px; }
+        .q-fill { height: 100%; background: linear-gradient(90deg, #ffd740, #ff9800); transition: width 0.25s; }
         .lb-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; }
         .lb-row.me { border-color: var(--accent); background: rgba(255,255,255,0.14); font-weight: bold; }
-        .event-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+        .event-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
         .ev-item { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
         .gold-frame { border: 2px solid #ffd700 !important; box-shadow: 0 0 12px rgba(255, 215, 0, 0.45); }
         .rainbow-frame { border: 2px solid transparent !important; background-image: linear-gradient(var(--card), var(--card)), linear-gradient(90deg, #ff007f, #ff9800, #ffeb3b, #00e676, #00e5ff, #d500f9); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 0 16px rgba(255, 0, 127, 0.55); }
@@ -68,6 +71,10 @@
         .skin-preview.p-mint { background: radial-gradient(circle at 30% 30%, #a7ffeb, #00bfa5); box-shadow: 0 0 12px #00bfa5; }
         .skin-preview.p-ruby { background: radial-gradient(circle at 30% 30%, #ff8a80, #c62828); box-shadow: 0 0 12px #c62828; }
         .skin-preview.p-cosmic { background: radial-gradient(circle at 30% 30%, #7c4dff, #1a237e); border: 2px solid #b388ff; box-shadow: 0 0 14px #7c4dff; }
+        .skin-preview.p-mc { border-radius: 4px; background: linear-gradient(180deg, #4caf50 0% 34%, #6d4c41 34% 100%); border: 2px solid #3e2723; }
+        .skin-preview.p-among { background: #d32f2f; border: 2px solid #7f0000; font-size: 1.1rem; font-weight: bold; color: #80deea; }
+        .skin-preview.p-matrix { background: #000; border: 2px solid #00e676; color: #00e676; font-family: monospace; font-weight: bold; font-size: 0.9rem; box-shadow: 0 0 12px #00e676; }
+        .skin-preview.p-portal { border-radius: 6px; background: #cfd8dc; border: 3px solid #546e7a; color: #ff4081; font-size: 1.4rem; }
         .skin-preview.p-god { background: radial-gradient(circle at 30% 30%, #fff, #ffd700, #ff4081); border: 2px solid #fff; box-shadow: 0 0 16px #ffd700; }
         .skin-preview.p-snow { background: radial-gradient(circle, rgba(224,247,250,0.35), rgba(0,172,193,0.15)); border: 2px solid #80deea; font-size: 2rem; color: #e0f7fa; }
         .skin-preview.p-santa { background: radial-gradient(circle at 30% 30%, #ff5252, #b71c1c); border: 2px solid #fff; }
@@ -93,6 +100,15 @@
         #cookie.skin-ruby .chip { background: #ffcdd2; }
         #cookie.skin-cosmic { background: radial-gradient(circle at 30% 30%, #7c4dff, #1a237e); border: 2px solid #b388ff; box-shadow: 0 0 28px rgba(124, 77, 255, 0.7); }
         #cookie.skin-cosmic .chip { background: #e040fb; }
+        #cookie.skin-mc { border-radius: 8px; background: linear-gradient(180deg, #4caf50 0% 32%, #795548 32% 100%); border: 4px solid #3e2723; box-shadow: 0 8px 0 #2b1b17; }
+        #cookie.skin-mc .chip { border-radius: 2px; background: #4e342e; }
+        #cookie.skin-among { background: #e53935; border: 4px solid #212121; box-shadow: 0 10px 20px rgba(0,0,0,0.6); }
+        #cookie.skin-among .chip { display: none; }
+        #cookie.skin-among::before { content: ''; position: absolute; top: 38px; right: 16px; width: 92px; height: 52px; background: linear-gradient(135deg, #e0f7fa 0%, #4dd0e1 45%, #00838f 100%); border: 4px solid #212121; border-radius: 28px; box-shadow: inset -6px -6px 0 rgba(0,0,0,0.25); }
+        #cookie.skin-matrix { background: radial-gradient(circle, #06210e, #000); border: 3px solid #00e676; box-shadow: 0 0 30px rgba(0, 230, 118, 0.7); display: flex; align-items: center; justify-content: center; }
+        #cookie.skin-matrix .chip { display: none; }
+        #cookie.skin-portal { border-radius: 16px; background: radial-gradient(circle, #eceff1, #90a4ae); border: 6px solid #455a64; box-shadow: 0 0 25px rgba(255, 64, 129, 0.6); display: flex; align-items: center; justify-content: center; }
+        #cookie.skin-portal .chip { display: none; }
         #cookie.skin-god { background: radial-gradient(circle at 30% 30%, #ffffff, #ffd700, #ff4081); border: 3px solid #fff; box-shadow: 0 0 35px #ffd700, 0 0 60px #ff4081; }
         #cookie.skin-god .chip { background: #fff; }
         #cookie.skin-snow, #cookie.skin-bauble, #cookie.skin-ginger, #cookie.skin-star { display: flex; align-items: center; justify-content: center; }
@@ -104,6 +120,8 @@
         #cookie.skin-star { background: radial-gradient(circle, #fffde7, #ffd54f, #ff8f00); border: 4px solid #fff; box-shadow: 0 0 40px #ffd700; }
         .center-emoji-art { display: none; font-size: 6.2rem; line-height: 1; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.65)); pointer-events: none; }
         #cookie.skin-snow .center-emoji-art, #cookie.skin-bauble .center-emoji-art, #cookie.skin-ginger .center-emoji-art, #cookie.skin-star .center-emoji-art { display: block; }
+        #cookie.skin-matrix .center-emoji-art { display: block; font-size: 2.5rem; color: #00e676; font-family: monospace; font-weight: bold; }
+        #cookie.skin-portal .center-emoji-art { display: block; font-size: 4.5rem; color: #ff4081; }
         #cookie.skin-2027 { background: conic-gradient(from 0deg, #ff007f, #ffd700, #00f5d4, #7b2cbf, #ff007f); border: 4px solid #fff; box-shadow: 0 0 35px #ffd700, 0 0 60px #ff007f; display: flex; align-items: center; justify-content: center; }
         #cookie.skin-2027 .chip { display: none; }
         .ny2027-art { display: none; font-size: 1.55rem; font-weight: 900; color: #fff; text-shadow: 0 2px 10px #000, 0 0 18px #ffd700; background: rgba(0,0,0,0.55); padding: 8px 12px; border-radius: 14px; border: 2px solid #ffd700; pointer-events: none; }
@@ -149,7 +167,7 @@
         .reset-btn { margin-top: 14px; background: transparent; border: 1px solid var(--border); color: #d7ccc8; padding: 8px 14px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.85rem; }
         .cheat-box { margin-top: 12px; display: flex; gap: 6px; justify-content: center; width: 100%; }
         .pc-layout, .pc-col { display: flex; flex-direction: column; gap: 12px; width: 100%; }
-        @media (min-width: 1024px) { .main-wrap { max-width: 1380px; } .pc-layout { display: grid; grid-template-columns: 370px 1fr 380px; gap: 18px; align-items: start; } .pc-center { position: sticky; top: 14px; } .pc-layout .section-card { margin-bottom: 0; } .shop-list { max-height: 360px; } .inv-grid, .ach-grid { max-height: 270px; overflow-y: auto; padding-right: 4px; } }
+        @media (min-width: 1024px) { .main-wrap { max-width: 1380px; } .pc-layout { display: grid; grid-template-columns: 370px 1fr 380px; gap: 18px; align-items: start; } .pc-center { position: sticky; top: 14px; } .pc-layout .section-card { margin-bottom: 0; } .shop-list { max-height: 330px; } .inv-grid, .ach-grid, .event-shop-grid { max-height: 270px; overflow-y: auto; padding-right: 4px; } }
         @media (max-width: 600px) { body { padding: 10px; } h1 { font-size: 1.5rem; } .cookie-section, .shop-section { padding: 16px; } #cookie { width: 160px; height: 160px; } .score { font-size: 1.85rem; } .shop-list { max-height: 290px; } }
     </style>
 </head>
@@ -161,14 +179,15 @@
         <h1>Куки Кликер</h1>
         <div class="top-bar">
             <button class="btn-pill sec-toggle-btn" data-target="eventsSec">Ивенты 🎄</button>
+            <button class="btn-pill sec-toggle-btn" data-target="questsSec">Квесты 📜</button>
             <button class="btn-pill sec-toggle-btn" data-target="invSec">Инвентарь 🎒</button>
-            <button class="btn-pill sec-toggle-btn" data-target="skinShopSec">Скины 🍪</button>
+            <button class="btn-pill sec-toggle-btn" data-target="skinShopSec">Скины 🪙</button>
             <button class="btn-pill sec-toggle-btn" data-target="lbSec">Лидеры 🏆</button>
             <button class="btn-pill sec-toggle-btn" data-target="audioSec">Звук</button>
             <button class="btn-pill sec-toggle-btn" data-target="customSec">Стиль и скины</button>
             <button class="btn-pill sec-toggle-btn" data-target="playerSec">Плеер</button>
-            <button class="btn-pill sec-toggle-btn" data-target="changelogSec">Обновления</button>
             <button class="btn-pill sec-toggle-btn" data-target="supportSec">Поддержка ✉️</button>
+            <button class="btn-pill sec-toggle-btn" data-target="changelogSec">Обновления</button>
         </div>
 
         <div id="eventsSec" class="section-card panel-closed">
@@ -185,7 +204,7 @@
         </div>
 
         <div id="lbSec" class="section-card panel-closed">
-            <div class="sec-head" data-collapse="lbBody"><b>Онлайн-список лидеров (Печеньки)</b><button class="toggle-sec">Свернуть</button></div>
+            <div class="sec-head" data-collapse="lbBody"><b>Онлайн-список лидеров</b><button class="toggle-sec">Свернуть</button></div>
             <div id="lbBody" class="sec-body">
                 <div class="panel-row">
                     <input type="text" id="playerNameInput" class="mp-input" placeholder="Ваше имя" maxlength="16">
@@ -196,7 +215,6 @@
                     <button id="lbModeNormal" class="track-btn active">Печеньки 🍪</button>
                     <button id="lbModeXmas" class="track-btn">Ивент (Леденцы) 🍬</button>
                 </div>
-                <div id="lbList" class="lb-list"></div>
                 <div id="lbList" class="lb-list"></div>
             </div>
         </div>
@@ -256,38 +274,37 @@
             </div>
         </div>
 
+        <div id="supportSec" class="section-card panel-closed">
+            <div class="sec-head" data-collapse="supportBody"><b>Новогодняя почта администратора 🎄✉️</b><button class="toggle-sec">Свернуть</button></div>
+            <div id="supportBody" class="sec-body">
+                <div style="font-size:0.86rem;color:#d7ccc8;text-align:center;">Нашли баг, заметили читера в рейтинге или потеряли прогресс? Напишите сообщение напрямую создателю игры!</div>
+                <div class="panel-row">
+                    <select id="supTopic" class="mp-input" style="width:210px;background:#1e1207;">
+                        <option value="Баг или ошибка">🐞 Баг или ошибка</option>
+                        <option value="Жалоба на игрока">🛡️ Жалоба на игрока</option>
+                        <option value="Проблема с сохранением">💾 Проблема с сохранением</option>
+                        <option value="Идея для обновления">💡 Идея для обновления</option>
+                    </select>
+                    <label style="font-size:0.85rem;"><input type="checkbox" id="supAttachSave"> Прикрепить код сохранения</label>
+                </div>
+                <textarea id="supText" class="mp-input" rows="3" maxlength="500" placeholder="Опишите ваш вопрос или предложение (до 500 символов)..." style="width:100%;resize:vertical;"></textarea>
+                <div class="panel-row">
+                    <button id="sendSupportBtn" class="mp-btn">Отправить письмо 🎁</button>
+                    <span id="supStatus" style="font-size:0.85rem;color:#81c784;"></span>
+                </div>
+            </div>
+        </div>
+
         <div id="changelogSec" class="section-card panel-closed">
             <div class="sec-head" data-collapse="changelogBody"><b>Журнал обновлений</b><button class="toggle-sec">Свернуть</button></div>
             <div id="changelogBody" class="sec-body">
                 <div class="log-list">
-                    <div class="log-item"><b>v2.5 — Релиз для GitHub Pages и ротация ивента 12 декабря</b>Добавлен таймер смены наборов 12 декабря 00:00, новые ёлочные скины, эволюция модели «2026-2027» в ёлочный шар и праздничный эмбиент.</div>
-                    <div class="log-item"><b>v2.4 — Сбалансированный интерфейс для ПК</b>Магазин скинов перенесён в правую колонку, добавлена прокрутка инвентаря и достижений.</div>
-                    <div class="log-item"><b>v2.2 — ПК-раскладка в 3 колонки и анти-автокликер</b>Добавлена широкая раскладка, 12 новогодних прокачек, защита от автокликеров и живой рейтинг.</div>
+                    <div class="log-item"><b>v2.6 — Ежедневные квесты, Золотые печеньки и скин-отсылки</b>Добавлены задания дня с наградой 🪙, скины Minecraft, Among Us, Матрица и Portal, а также рейтинг по леденцам и почта поддержки.</div>
+                    <div class="log-item"><b>v2.5 — Ротация ивента 12 декабря и эволюция «2026-2027»</b>Добавлен таймер смены наборов 12 декабря 00:00, новые ёлочные скины и 3D-шар «2026-2027».</div>
                 </div>
             </div>
         </div>
-        
-     <div id="supportSec" class="section-card panel-closed">
-         <div class="sec-head" data-collapse="supportBody"><b>Новогодняя почта администратора 🎄✉️</b><button class="toggle-sec">Свернуть</button></div>
-         <div id="supportBody" class="sec-body">
-             <div style="font-size:0.86rem;color:#d7ccc8;text-align:center;">Нашли баг, заметили читера в рейтинге или потеряли прогресс? Напишите сообщение напрямую создателю игры!</div>
-             <div class="panel-row">
-                 <select id="supTopic" class="mp-input" style="width:210px;background:#1e1207;">
-                     <option value="Баг или ошибка">🐞 Баг или ошибка</option>
-                     <option value="Жалоба на игрока">🛡️ Жалоба на игрока</option>
-                     <option value="Проблема с сохранением">💾 Проблема с сохранением</option>
-                     <option value="Идея для обновления">💡 Идея для обновления</option>
-                 </select>
-                 <label style="font-size:0.85rem;"><input type="checkbox" id="supAttachSave"> Прикрепить код сохранения</label>
-             </div>
-             <textarea id="supText" class="mp-input" rows="3" maxlength="500" placeholder="Опишите ваш вопрос или предложение (до 500 символов)..." style="width:100%;resize:vertical;"></textarea>
-             <div class="panel-row">
-                 <button id="sendSupportBtn" class="mp-btn">Отправить письмо 🎁</button>
-                 <span id="supStatus" style="font-size:0.85rem;color:#81c784;"></span>
-             </div>
-         </div>
-     </div>
-        
+
         <div class="pc-layout">
             <div class="pc-col">
                 <div id="invSec" class="section-card">
@@ -334,8 +351,15 @@
                     <div class="sec-head" data-collapse="shopBody"><h2 id="shopTitle">Магазин улучшений</h2><button class="toggle-sec">Свернуть</button></div>
                     <div id="shopBody" class="sec-body"><div id="shop" class="shop-list"></div></div>
                 </div>
+                <div id="questsSec" class="section-card">
+                    <div class="sec-head" data-collapse="questsBody"><b>Ежедневные квесты (🪙 <span id="goldBal">0</span>)</b><button class="toggle-sec">Свернуть</button></div>
+                    <div id="questsBody" class="sec-body">
+                        <div style="font-size:0.8rem;color:#ffe082;text-align:center;">Выполняйте задания дня и получайте Золотые Печеньки (🪙) для редких скинов!</div>
+                        <div id="questsList" class="log-list"></div>
+                    </div>
+                </div>
                 <div id="skinShopSec" class="section-card">
-                    <div class="sec-head" data-collapse="skinShopBody"><b>Магазин скинов (Печеньки)</b><button class="toggle-sec">Свернуть</button></div>
+                    <div class="sec-head" data-collapse="skinShopBody"><b>Магазин скинов (🪙 Золотые печеньки)</b><button class="toggle-sec">Свернуть</button></div>
                     <div id="skinShopBody" class="sec-body"><div id="normalSkinShopGrid" class="event-shop-grid"></div></div>
                 </div>
             </div>
@@ -347,16 +371,16 @@
         var PHASE2_END = new Date('2026-12-19T00:00:00').getTime();
         function isPhase2() { return Date.now() >= PHASE2_START; }
 
-        var FIREBASE_URL = 'https://cookie-clicker-2-local-default-rtdb.firebaseio.com/';
+        var FIREBASE_URL = 'https://firebaseio.com';
         var playerId = localStorage.getItem('cookieClicker_pid');
         if (!playerId) { playerId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 10000); localStorage.setItem('cookieClicker_pid', playerId); }
-        var onlineLeaders = new Array(), lastSyncTime = 0, lbStream = null;
+        var onlineLeaders = new Array(), lastSyncTime = 0, lbStream = null, lbMode = 'normal';
 
         var worlds = {
             normal: { val: 0, totalClicks: 0, clickPower: 1, cps: 0, bonusClick: 0, frenzyTime: 0, frenzyCooldown: 0, unit: 'печенек', short: 'печ.', shopName: 'Магазин улучшений', upgrades: new Array() },
             xmas: { val: 0, totalClicks: 0, clickPower: 1, cps: 0, bonusClick: 0, frenzyTime: 0, frenzyCooldown: 0, unit: 'леденцов', short: 'лед.', shopName: 'Магазин Леденцов', upgrades: new Array() }
         };
-        var usedFrenzy = false, sfxOn = true, sfxVol = 0.7, musVol = 0.6, loopTrack = false;
+        var goldCookies = 0, usedFrenzy = false, sfxOn = true, sfxVol = 0.7, musVol = 0.6, loopTrack = false;
         var eqStyle = 'bars', eqCustomColor = '#ff9800', currentThemeClass = '';
         var audioCtx = null, analyser = null, musicGainNode = null, sfxGainNode = null, mediaSourceLinked = false;
         var activeTimer = null, stepIdx = 0, activeTrackId = '', customFilesList = new Array(), pendingSkinImg = '';
@@ -403,9 +427,13 @@
         worlds.xmas.upgrades = JSON.parse(JSON.stringify(defXmasUpg));
 
         var normalSkinShopItems = [
-            { id: 'mint', name: 'Скин «Мятная»', desc: 'Освежающая мятная печенька', cost: 250000, preview: 'p-mint' },
-            { id: 'ruby', name: 'Скин «Рубиновая»', desc: 'Драгоценная красная глазурь', cost: 15000000, preview: 'p-ruby' },
-            { id: 'cosmic', name: 'Скин «Космическая»', desc: 'Галактическое сияние крошек', cost: 450000000, preview: 'p-cosmic' }
+            { id: 'mint', name: 'Скин «Мятная»', desc: 'Освежающая мятная печенька', cost: 4, preview: 'p-mint' },
+            { id: 'ruby', name: 'Скин «Рубиновая»', desc: 'Драгоценная красная глазурь', cost: 6, preview: 'p-ruby' },
+            { id: 'mc', name: 'Блок Земли (MC)', desc: 'Отсылка на кубическую классику', cost: 8, preview: 'p-mc' },
+            { id: 'among', name: 'Предатель (Sus)', desc: 'Кажется, эта печенька ведёт себя подозрительно...', cost: 10, preview: 'p-among', icon: 'ඞ' },
+            { id: 'cosmic', name: 'Скин «Космическая»', desc: 'Галактическое сияние крошек', cost: 12, preview: 'p-cosmic' },
+            { id: 'matrix', name: 'Код Матрицы', desc: 'Ты выбрал шоколадную таблетку, Нео', cost: 15, preview: 'p-matrix', icon: '01' },
+            { id: 'portal', name: 'Куб-компаньон', desc: 'Тортик — это ложь, а этот куб — нет!', cost: 18, preview: 'p-portal', icon: '♥' }
         ];
 
         var eventItems = [
@@ -417,6 +445,15 @@
             { id: 'ev_star', phase: 2, name: 'Скин «Звезда на ёлку»', desc: 'Сияющая золотая верхушка ёлки (Фаза 2)', cost: 35000000000, bought: false, frame: 'gold-frame', preview: 'p-star', icon: '🌟' },
             { id: 'ev_2027', phase: 0, name: 'Скин «2026-2027»', desc: 'Главная награда! 12 дек. превратится в 3D-шар!', cost: 1500000000, bought: false, frame: 'rainbow-frame', preview: 'p-2027', icon: '26-27' }
         ];
+
+        var questPool = [
+            { id: 'q_clicks', title: 'Кофеин для пальцев', desc: 'Сделать 250 кликов за сегодня', target: 250, reward: 3 },
+            { id: 'q_buy', title: 'Сахарный барон', desc: 'Купить 10 любых улучшений за сегодня', target: 10, reward: 4 },
+            { id: 'q_frenzy', title: 'Сладкая лихорадка', desc: 'Активировать «Лихорадку x2» 1 раз', target: 1, reward: 5 },
+            { id: 'q_skins', title: 'Модный приговор', desc: 'Сменить скин 2 раза за сегодня', target: 2, reward: 2 },
+            { id: 'q_earn', title: 'Трудоголик пекарни', desc: 'Заработать 50 000 печенек за день', target: 50000, reward: 4 }
+        ];
+        var dailyState = { date: new Date().toDateString(), active: new Array() };
 
         var achievements = [
             { title: 'Первый укус', desc: 'Кликнуть 1 раз', done: false, check: function() { return worlds.normal.totalClicks + worlds.xmas.totalClicks >= 1; } },
@@ -617,7 +654,11 @@
         var skins = [
             { id: 'classic', name: 'Классика', cls: '', secret: false }, { id: 'lava', name: 'Огненная', cls: 'skin-lava', secret: false },
             { id: 'gold', name: 'Золотая', cls: 'skin-gold', secret: false }, { id: 'mint', name: 'Мятная', cls: 'skin-mint', secret: true },
-            { id: 'ruby', name: 'Рубиновая', cls: 'skin-ruby', secret: true }, { id: 'cosmic', name: 'Космическая', cls: 'skin-cosmic', secret: true },
+            { id: 'ruby', name: 'Рубиновая', cls: 'skin-ruby', secret: true }, { id: 'mc', name: 'Блок Земли', cls: 'skin-mc', secret: true },
+            { id: 'among', name: 'Предатель', cls: 'skin-among', secret: true, frame: 'gold-frame' },
+            { id: 'cosmic', name: 'Космическая', cls: 'skin-cosmic', secret: true },
+            { id: 'matrix', name: 'Матрица', cls: 'skin-matrix', secret: true, frame: 'gold-frame' },
+            { id: 'portal', name: 'Куб-компаньон', cls: 'skin-portal', secret: true, frame: 'gold-frame' },
             { id: 'god', name: 'Божественная', cls: 'skin-god', secret: true, frame: 'gold-frame' },
             { id: 'snow', name: 'Снежинка', cls: 'skin-snow', secret: true, frame: 'gold-frame' },
             { id: 'santa', name: 'Санта', cls: 'skin-santa', secret: true, frame: 'gold-frame' },
@@ -628,7 +669,7 @@
             { id: 'kai', name: 'Kai Angel', cls: 'skin-kai', secret: true }, { id: 'verity', name: 'Verity', cls: 'skin-verity', secret: true },
             { id: 'ut', name: 'Undertale', cls: 'skin-ut', secret: true }, { id: 'dr', name: 'Deltarune', cls: 'skin-dr', secret: true }
         ];
-        var currentSkin = 'classic', unlocked = { mint: false, ruby: false, cosmic: false, god: false, snow: false, santa: false, bauble: false, ginger: false, star: false, ny2027: false, kai: false, verity: false, ut: false, dr: false };
+        var currentSkin = 'classic', unlocked = { mint: false, ruby: false, mc: false, among: false, cosmic: false, matrix: false, portal: false, god: false, snow: false, santa: false, bauble: false, ginger: false, star: false, ny2027: false, kai: false, verity: false, ut: false, dr: false };
         function addXmasThemeBtn() {
             if (document.querySelector('.theme-opt[data-theme="theme-xmas"]')) return;
             var tb = document.createElement('button'); tb.className = 'skin-btn theme-opt gold-frame';
@@ -638,7 +679,8 @@
         function saveGame() {
             try {
                 var data = {
-                    playerName: playerName, normalVal: worlds.normal.val, normalClicks: worlds.normal.totalClicks, normalBonus: worlds.normal.bonusClick,
+                    playerName: playerName, goldCookies: goldCookies, dailyState: dailyState,
+                    normalVal: worlds.normal.val, normalClicks: worlds.normal.totalClicks, normalBonus: worlds.normal.bonusClick,
                     normalUpg: worlds.normal.upgrades.map(function(u) { return u.count; }),
                     xmasVal: worlds.xmas.val, xmasClicks: worlds.xmas.totalClicks, xmasBonus: worlds.xmas.bonusClick,
                     xmasUpg: worlds.xmas.upgrades.map(function(u) { return u.count; }),
@@ -655,6 +697,8 @@
                 var raw = localStorage.getItem('cookieClicker_saveData'); if (!raw) return;
                 var d = JSON.parse(raw);
                 if (d.playerName) { playerName = d.playerName; document.getElementById('playerNameInput').value = playerName; }
+                goldCookies = Number(d.goldCookies) || 0;
+                if (d.dailyState) dailyState = d.dailyState;
                 worlds.normal.val = d.normalVal || 0; worlds.normal.totalClicks = d.normalClicks || 0; worlds.normal.bonusClick = d.normalBonus || 0;
                 if (d.normalUpg) worlds.normal.upgrades.forEach(function(u, i) { u.count = d.normalUpg[i] || 0; u.cost = Math.ceil(u.baseCost * Math.pow(1.15, u.count)); });
                 worlds.xmas.val = d.xmasVal || 0; worlds.xmas.totalClicks = d.xmasClicks || 0; worlds.xmas.bonusClick = d.xmasBonus || 0;
@@ -672,6 +716,7 @@
         function deleteCustomSkin(id) { skins = skins.filter(function(s) { return s.id !== id; }); if (currentSkin === id) setSkin('classic'); else { renderSkins(); saveGame(); } }
         function setSkin(id) {
             if (worldMode === 'xmas') return;
+            if (currentSkin !== id) addQuestProgress('q_skins', 1);
             currentSkin = id;
             var s = skins.find(function(x) { return x.id === id; });
             cookieBtn.className = s ? s.cls : ''; cookieBtn.style.background = ''; cookieBtn.style.backgroundImage = '';
@@ -682,6 +727,8 @@
                 else if (id === 'bauble') emArt.textContent = '🎄';
                 else if (id === 'ginger') emArt.textContent = '🍪';
                 else if (id === 'star') emArt.textContent = '🌟';
+                else if (id === 'matrix') emArt.textContent = '01101';
+                else if (id === 'portal') emArt.textContent = '♥';
             }
             if (id === 'ny2027' && isPhase2()) cookieBtn.classList.add('evolved');
             if (s && s.custom) {
@@ -698,9 +745,12 @@
         }
         function makeSkinPreview(id, customObj, overrideCls, overrideTxt) {
             var p = document.createElement('div');
-            var map = { lava: 'p-lava', gold: 'p-gold', mint: 'p-mint', ruby: 'p-ruby', cosmic: 'p-cosmic', god: 'p-god', snow: 'p-snow', santa: 'p-santa', bauble: 'p-bauble', ginger: 'p-ginger', star: 'p-star', ny2027: 'p-2027', kai: 'p-kai', verity: 'p-verity', ut: 'p-ut', dr: 'p-dr' };
+            var map = { lava: 'p-lava', gold: 'p-gold', mint: 'p-mint', ruby: 'p-ruby', mc: 'p-mc', among: 'p-among', cosmic: 'p-cosmic', matrix: 'p-matrix', portal: 'p-portal', god: 'p-god', snow: 'p-snow', santa: 'p-santa', bauble: 'p-bauble', ginger: 'p-ginger', star: 'p-star', ny2027: 'p-2027', kai: 'p-kai', verity: 'p-verity', ut: 'p-ut', dr: 'p-dr' };
             p.className = 'skin-preview ' + (overrideCls || map[id] || '');
             if (overrideTxt) p.textContent = overrideTxt;
+            else if (id === 'among') p.textContent = 'ඞ';
+            else if (id === 'matrix') p.textContent = '01';
+            else if (id === 'portal') p.textContent = '♥';
             else if (id === 'snow') p.textContent = '❄';
             else if (id === 'bauble') p.textContent = '🔮';
             else if (id === 'ginger') p.textContent = '🍪';
@@ -759,44 +809,65 @@
         document.body.addEventListener('pointerdown', function() {
             if (!firstAudioStarted && !activeTrackId) { firstAudioStarted = true; playTrack(worldMode === 'xmas' ? 'xmas_amb' : 'ambient'); }
         }, { once: true });
-        function updateEventTimer() {
-            var box = document.getElementById('eventTimerBox'); if (!box) return;
-            var now = Date.now(), p2 = isPhase2();
-            var target = p2 ? PHASE2_END : PHASE2_START;
-            var diff = Math.max(0, target - now);
-            var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
-            var pad = function(n) { return n < 10 ? '0' + n : n; };
-            if (!p2) {
-                box.innerHTML = 'Набор №1 (Ледяная классика) — до смены скинов 12 дек. 00:00: <b>' + d + 'д ' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
-            } else if (diff > 0) {
-                box.innerHTML = 'Набор №2 (Ёлочные игрушки) — до завершения ивента: <b>' + d + 'д ' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
-            } else {
-                box.innerHTML = '<b>Новогодний ивент завершён! Все купленные скины остались в инвентаре.</b>';
+        function initDailyQuests() {
+            var today = new Date().toDateString();
+            if (dailyState.date !== today || !dailyState.active.length) {
+                var shuffled = questPool.slice().sort(function() { return 0.5 - Math.random(); });
+                dailyState = { date: today, active: shuffled.slice(0, 3).map(function(q) { return { id: q.id, title: q.title, desc: q.desc, target: q.target, reward: q.reward, prog: 0, claimed: false }; }) };
             }
         }
-        var lbMode = 'normal';
-        document.getElementById('lbModeNormal').onclick = function() {
-            lbMode = 'normal';
-            this.classList.add('active');
-            document.getElementById('lbModeXmas').classList.remove('active');
-            renderLeaderboard();
-        };
-        document.getElementById('lbModeXmas').onclick = function() {
-            lbMode = 'xmas';
-            this.classList.add('active');
-            document.getElementById('lbModeNormal').classList.remove('active');
-            renderLeaderboard();
-        };
+        function addQuestProgress(qId, amount) {
+            initDailyQuests();
+            var changed = false;
+            dailyState.active.forEach(function(q) { if (q.id === qId && !q.claimed && q.prog < q.target) { q.prog = Math.min(q.target, q.prog + amount); changed = true; } });
+            if (changed) renderDailyQuests();
+        }
+        function renderDailyQuests() {
+            var listEl = document.getElementById('questsList'); if (!listEl) return;
+            var gEl = document.getElementById('goldBal'); if (gEl) gEl.textContent = goldCookies;
+            listEl.innerHTML = '';
+            dailyState.active.forEach(function(q) {
+                var box = document.createElement('div'); box.className = 'log-item';
+                var top = document.createElement('div'); top.style.display = 'flex'; top.style.justifyContent = 'space-between'; top.style.alignItems = 'center';
+                var title = document.createElement('b'); title.textContent = q.title + ' (+' + q.reward + ' 🪙)';
+                var cnt = document.createElement('span'); cnt.style.fontSize = '0.8rem'; cnt.textContent = Math.floor(q.prog) + '/' + q.target;
+                top.appendChild(title); top.appendChild(cnt);
+                var desc = document.createElement('div'); desc.style.fontSize = '0.82rem'; desc.textContent = q.desc;
+                var bar = document.createElement('div'); bar.className = 'q-bar';
+                var fill = document.createElement('div'); fill.className = 'q-fill'; fill.style.width = Math.min(100, (q.prog / q.target) * 100) + '%';
+                bar.appendChild(fill); box.appendChild(top); box.appendChild(desc); box.appendChild(bar);
+                if (q.prog >= q.target && !q.claimed) {
+                    var btn = document.createElement('button'); btn.className = 'mp-btn'; btn.style.marginTop = '8px'; btn.style.padding = '5px 10px'; btn.style.fontSize = '0.8rem';
+                    btn.textContent = 'Забрать награду (+' + q.reward + ' 🪙)';
+                    btn.onclick = function() {
+                        q.claimed = true; goldCookies += q.reward;
+                        if (sfxOn) playTone(880, 'sine', 0.25, 0.25, false);
+                        showToast('Получено +' + q.reward + ' Золотых Печенек! 🪙');
+                        saveGame(); renderDailyQuests(); renderNormalSkinShop();
+                    };
+                    box.appendChild(btn);
+                } else if (q.claimed) {
+                    var doneTxt = document.createElement('div'); doneTxt.style.fontSize = '0.78rem'; doneTxt.style.color = '#81c784'; doneTxt.style.marginTop = '4px';
+                    doneTxt.textContent = 'Награда получена ✓'; box.appendChild(doneTxt);
+                }
+                listEl.appendChild(box);
+            });
+        }
+        function updateEventTimer() {
+            var box = document.getElementById('eventTimerBox'); if (!box) return;
+            var now = Date.now(), p2 = isPhase2(), target = p2 ? PHASE2_END : PHASE2_START, diff = Math.max(0, target - now);
+            var d = Math.floor(diff / 86400000), h = Math.floor((diff % 86400000) / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
+            var pad = function(n) { return n < 10 ? '0' + n : n; };
+            if (!p2) box.innerHTML = 'Набор №1 (Ледяная классика) — до смены скинов 12 дек. 00:00: <b>' + d + 'д ' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
+            else if (diff > 0) box.innerHTML = 'Набор №2 (Ёлочные игрушки) — до завершения ивента: <b>' + d + 'д ' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
+            else box.innerHTML = '<b>Новогодний ивент завершён! Все купленные скины остались в инвентаре.</b>';
+        }
+        document.getElementById('lbModeNormal').onclick = function() { lbMode = 'normal'; this.classList.add('active'); document.getElementById('lbModeXmas').classList.remove('active'); renderLeaderboard(); };
+        document.getElementById('lbModeXmas').onclick = function() { lbMode = 'xmas'; this.classList.add('active'); document.getElementById('lbModeNormal').classList.remove('active'); renderLeaderboard(); };
         function applyLeadersData(data) {
             if (!data) return;
             onlineLeaders = Object.keys(data).filter(function(k) { return data[k] && typeof data[k] === 'object'; }).map(function(k) {
-                return {
-                    id: k,
-                    name: data[k].name || 'Игрок',
-                    score: Number(data[k].score) || 0,
-                    xmasScore: Number(data[k].xmasScore) || 0,
-                    isMe: k === playerId
-                };
+                return { id: k, name: data[k].name || 'Игрок', score: Number(data[k].score) || 0, xmasScore: Number(data[k].xmasScore) || 0, isMe: k === playerId };
             });
             renderLeaderboard();
         }
@@ -806,25 +877,14 @@
                 lbStream = new EventSource(FIREBASE_URL + '/leaders.json');
                 lbStream.addEventListener('put', function(e) {
                     var msg = JSON.parse(e.data);
-                    if (msg.path === '/') { applyLeadersData(msg.data); }
+                    if (msg.path === '/') applyLeadersData(msg.data);
                     else {
                         var id = msg.path.replace('/', '');
-                        if (!msg.data) { onlineLeaders = onlineLeaders.filter(function(x) { return x.id !== id; }); }
+                        if (!msg.data) onlineLeaders = onlineLeaders.filter(function(x) { return x.id !== id; });
                         else {
                             var found = onlineLeaders.find(function(x) { return x.id === id; });
-                            if (found) {
-                                found.name = msg.data.name || 'Игрок';
-                                found.score = Number(msg.data.score) || 0;
-                                found.xmasScore = Number(msg.data.xmasScore) || 0;
-                            } else {
-                                onlineLeaders.push({
-                                    id: id,
-                                    name: msg.data.name || 'Игрок',
-                                    score: Number(msg.data.score) || 0,
-                                    xmasScore: Number(msg.data.xmasScore) || 0,
-                                    isMe: id === playerId
-                                });
-                            }
+                            if (found) { found.name = msg.data.name || 'Игрок'; found.score = Number(msg.data.score) || 0; found.xmasScore = Number(msg.data.xmasScore) || 0; }
+                            else onlineLeaders.push({ id: id, name: msg.data.name || 'Игрок', score: Number(msg.data.score) || 0, xmasScore: Number(msg.data.xmasScore) || 0, isMe: id === playerId });
                         }
                         renderLeaderboard();
                     }
@@ -834,45 +894,26 @@
         }
         function syncLeaderboardOnline() {
             if (!FIREBASE_URL) return;
-            var myScore = Math.floor(worlds.normal.val);
-            var myXmas = Math.floor(worlds.xmas.val);
+            var myScore = Math.floor(worlds.normal.val), myXmas = Math.floor(worlds.xmas.val);
             if (myScore <= 0 && myXmas <= 0 && playerName === 'Вы') return;
-            fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: playerName, score: myScore, xmasScore: myXmas, updated: Date.now() })
-            }).catch(function() {});
+            fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: playerName, score: myScore, xmasScore: myXmas, updated: Date.now() }) }).catch(function() {});
         }
+        document.getElementById('saveNameBtn').onclick = function() { var val = document.getElementById('playerNameInput').value.trim(); if (val) { playerName = val; saveGame(); syncLeaderboardOnline(); renderLeaderboard(); } };
+        document.getElementById('refreshLbBtn').onclick = function() { var btn = this; btn.disabled = true; btn.textContent = 'Загрузка...'; syncLeaderboardOnline(); setTimeout(function() { btn.disabled = false; btn.textContent = 'Обновить 🔄'; showToast('Таблица лидеров обновлена!'); }, 800); };
         function renderLeaderboard() {
             var listEl = document.getElementById('lbList'); if (!listEl) return;
             var isEv = lbMode === 'xmas';
-            var all = onlineLeaders.filter(function(x) {
-                var val = isEv ? x.xmasScore : x.score;
-                return val > 0 || x.isMe;
-            });
+            var all = onlineLeaders.filter(function(x) { return (isEv ? x.xmasScore : x.score) > 0 || x.isMe; });
             var meItem = all.find(function(x) { return x.isMe; });
-            if (meItem) {
-                meItem.name = playerName;
-                meItem.score = Math.floor(worlds.normal.val);
-                meItem.xmasScore = Math.floor(worlds.xmas.val);
-            } else {
-                all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), xmasScore: Math.floor(worlds.xmas.val), isMe: true });
-            }
-            all.sort(function(a, b) {
-                return isEv ? (b.xmasScore - a.xmasScore) : (b.score - a.score);
-            });
+            if (meItem) { meItem.name = playerName; meItem.score = Math.floor(worlds.normal.val); meItem.xmasScore = Math.floor(worlds.xmas.val); }
+            else all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), xmasScore: Math.floor(worlds.xmas.val), isMe: true });
+            all.sort(function(a, b) { return isEv ? (b.xmasScore - a.xmasScore) : (b.score - a.score); });
             listEl.innerHTML = '';
             all.slice(0, 20).forEach(function(item, idx) {
-                var row = document.createElement('div');
-                row.className = 'lb-row' + (item.isMe ? ' me' : '');
-                var left = document.createElement('span');
-                left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
-                var right = document.createElement('span');
-                right.style.color = 'var(--accent)';
-                var val = isEv ? item.xmasScore : item.score;
-                right.textContent = val.toLocaleString('ru-RU') + (isEv ? ' лед.' : ' печ.');
-                row.appendChild(left); row.appendChild(right);
-                listEl.appendChild(row);
+                var row = document.createElement('div'); row.className = 'lb-row' + (item.isMe ? ' me' : '');
+                var left = document.createElement('span'); left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
+                var right = document.createElement('span'); right.style.color = 'var(--accent)'; right.textContent = (isEv ? item.xmasScore : item.score).toLocaleString('ru-RU') + (isEv ? ' лед.' : ' печ.');
+                row.appendChild(left); row.appendChild(right); listEl.appendChild(row);
             });
         }
         function renderNormalSkinShop() {
@@ -880,7 +921,7 @@
             grid.innerHTML = '';
             normalSkinShopItems.forEach(function(item) {
                 var box = document.createElement('div'); box.className = 'ev-item'; box.style.textAlign = 'center';
-                box.appendChild(makeSkinPreview(item.id, null, item.preview));
+                box.appendChild(makeSkinPreview(item.id, null, item.preview, item.icon));
                 var top = document.createElement('div');
                 var b = document.createElement('b'); b.style.color = 'var(--accent)'; b.textContent = item.name;
                 var p = document.createElement('div'); p.style.fontSize = '0.8rem'; p.style.color = '#d7ccc8'; p.textContent = item.desc;
@@ -888,14 +929,14 @@
                 var btn = document.createElement('button'); btn.className = 'mp-btn';
                 if (unlocked[item.id]) { btn.disabled = true; btn.textContent = 'В инвентаре ✓'; }
                 else {
-                    btn.disabled = !isInf && worlds.normal.val < item.cost;
-                    btn.textContent = 'Купить (' + item.cost.toLocaleString('ru-RU') + ' печ.)';
+                    btn.disabled = !isInf && goldCookies < item.cost;
+                    btn.textContent = 'Купить (' + item.cost + ' 🪙)';
                     btn.onclick = function() {
-                        if (!isInf && worlds.normal.val < item.cost) return;
-                        if (!isInf) worlds.normal.val -= item.cost;
+                        if (!isInf && goldCookies < item.cost) return;
+                        if (!isInf) goldCookies -= item.cost;
                         unlocked[item.id] = true;
                         if (sfxOn) playTone(659.25, 'sine', 0.2, 0.25, false);
-                        renderSkins(); renderNormalSkinShop(); saveGame(); updateUI();
+                        renderSkins(); renderNormalSkinShop(); renderDailyQuests(); saveGame(); updateUI();
                     };
                 }
                 box.appendChild(top); box.appendChild(btn); grid.appendChild(box);
@@ -969,7 +1010,7 @@
         frenzyBtn.onclick = function() {
             var w = worlds[worldMode];
             if (w.frenzyTime > 0 || w.frenzyCooldown > 0) return;
-            if (isInf || w.val >= 500) { if (!isInf) w.val -= 500; w.frenzyTime = 30; usedFrenzy = true; if (sfxOn) playTone(784, 'triangle', 0.25, 0.22, false); recalc(); renderShop(); updateUI(); saveGame(); }
+            if (isInf || w.val >= 500) { if (!isInf) w.val -= 500; w.frenzyTime = 30; usedFrenzy = true; addQuestProgress('q_frenzy', 1); if (sfxOn) playTone(784, 'triangle', 0.25, 0.22, false); recalc(); renderShop(); updateUI(); saveGame(); }
         };
         var clickTimes = new Array(), antiCheatLockUntil = 0, lastBlockToast = 0;
         cookieBtn.onclick = function(e) {
@@ -984,6 +1025,7 @@
                 if (Math.max.apply(null, diffs.map(function(d) { return Math.abs(d - avg); })) <= 3) { antiCheatLockUntil = now + 10000; clickTimes = new Array(); showToast('Ровный ритм автокликера! Блок 10 сек'); return; }
             }
             var w = worlds[worldMode]; w.totalClicks++; if (!isInf) w.val += w.clickPower;
+            addQuestProgress('q_clicks', 1); if (worldMode === 'normal') addQuestProgress('q_earn', w.clickPower);
             if (sfxOn) {
                 if (currentSkin === 'ny2027' && worldMode === 'normal') { var notes2027 = [523.25, 659.25, 783.99, 1046.5]; playTone(notes2027[w.totalClicks % 4], 'sine', 0.16, 0.22, false); }
                 else { playTone(currentSkin === 'ut' || currentSkin === 'dr' ? 520 : 280 + Math.random() * 90, currentSkin === 'ut' || currentSkin === 'dr' ? 'square' : 'triangle', 0.07, 0.2, false); }
@@ -1000,7 +1042,7 @@
         }
         function buy(i) {
             var w = worlds[worldMode], u = w.upgrades[i];
-            if (isInf || w.val >= u.cost) { if (!isInf) w.val -= u.cost; u.count++; u.cost = Math.ceil(u.baseCost * Math.pow(1.15, u.count)); if (sfxOn) playTone(523.25, 'sine', 0.15, 0.2, false); recalc(); renderShop(); updateUI(); saveGame(); }
+            if (isInf || w.val >= u.cost) { if (!isInf) w.val -= u.cost; u.count++; u.cost = Math.ceil(u.baseCost * Math.pow(1.15, u.count)); addQuestProgress('q_buy', 1); if (sfxOn) playTone(523.25, 'sine', 0.15, 0.2, false); recalc(); renderShop(); updateUI(); saveGame(); }
         }
         function renderShop() {
             var w = worlds[worldMode]; document.getElementById('shopTitle').textContent = w.shopName; shopEl.innerHTML = '';
@@ -1037,18 +1079,38 @@
             cheatMsg.textContent = text; cheatInput.value = ''; setTimeout(function() { cheatMsg.textContent = ''; }, 2500);
         }
         cheatBtn.onclick = applyCheat; cheatInput.onkeydown = function(e) { if (e.key === 'Enter') applyCheat(); };
+        var lastTicketTime = 0;
+        document.getElementById('sendSupportBtn').onclick = function() {
+            var txt = document.getElementById('supText').value.trim(), topic = document.getElementById('supTopic').value, attach = document.getElementById('supAttachSave').checked, statusEl = document.getElementById('supStatus');
+            if (txt.length < 3) { statusEl.style.color = '#e57373'; statusEl.textContent = 'Напишите хотя бы пару слов!'; return; }
+            if (Date.now() - lastTicketTime < 120000) { statusEl.style.color = '#e57373'; statusEl.textContent = 'Подождите 2 минуты перед следующим письмом.'; return; }
+            var btn = this; btn.disabled = true;
+            var ticketId = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            fetch(FIREBASE_URL + '/tickets/' + ticketId + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pid: playerId, name: playerName, topic: topic, text: txt, save: attach ? (localStorage.getItem('cookieClicker_saveData') || '') : '', time: new Date().toLocaleString('ru-RU') }) })
+                .then(function(res) { if (!res.ok) throw new Error(); lastTicketTime = Date.now(); document.getElementById('supText').value = ''; statusEl.style.color = '#81c784'; statusEl.textContent = 'Письмо доставлено администратору! 🎄'; showToast('Обращение отправлено!'); })
+                .catch(function() { statusEl.style.color = '#e57373'; statusEl.textContent = 'Ошибка отправки. Проверьте интернет.'; })
+                .finally(function() { btn.disabled = false; });
+        };
+        var lastReplyId = localStorage.getItem('cookieClicker_lastReply') || '';
+        function checkAdminReply() {
+            if (!FIREBASE_URL) return;
+            fetch(FIREBASE_URL + '/replies/' + playerId + '.json').then(function(res) { return res.json(); }).then(function(data) {
+                if (data && data.text && data.id !== lastReplyId) { lastReplyId = data.id; localStorage.setItem('cookieClicker_lastReply', lastReplyId); alert('🎄 Ответ от администратора:\n\n' + data.text); }
+            }).catch(function() {});
+        }
+        setInterval(checkAdminReply, 20000); setTimeout(checkAdminReply, 2000);
         resetBtn.onclick = function() {
-            if (!confirm('Вы точно хотите выполнить полный сброс? Все печеньки, леденцы, достижения и купленные скины будут удалены!')) return;
+            if (!confirm('Вы точно хотите выполнить полный сброс? Все печеньки, леденцы, золотые печеньки и купленные скины будут удалены!')) return;
             localStorage.removeItem('cookieClicker_saveData');
-            isInf = false; usedFrenzy = false;
+            isInf = false; usedFrenzy = false; goldCookies = 0; dailyState = { date: '', active: new Array() };
             worlds.normal.val = 0; worlds.normal.totalClicks = 0; worlds.normal.bonusClick = 0; worlds.normal.frenzyTime = 0; worlds.normal.frenzyCooldown = 0; worlds.normal.upgrades = JSON.parse(JSON.stringify(defNormalUpg));
             worlds.xmas.val = 0; worlds.xmas.totalClicks = 0; worlds.xmas.bonusClick = 0; worlds.xmas.frenzyTime = 0; worlds.xmas.frenzyCooldown = 0; worlds.xmas.upgrades = JSON.parse(JSON.stringify(defXmasUpg));
-            unlocked = { mint: false, ruby: false, cosmic: false, god: false, snow: false, santa: false, bauble: false, ginger: false, star: false, ny2027: false, kai: false, verity: false, ut: false, dr: false };
+            unlocked = { mint: false, ruby: false, mc: false, among: false, cosmic: false, matrix: false, portal: false, god: false, snow: false, santa: false, bauble: false, ginger: false, star: false, ny2027: false, kai: false, verity: false, ut: false, dr: false };
             skins = skins.filter(function(s) { return !s.custom; });
             eventItems.forEach(function(it) { it.bought = false; });
             document.body.classList.remove('kai-mode', 'ut-mode', 'theme-xmas', 'ny2027-mode');
             stopMusic(); switchWorld('normal'); setSkin('classic'); renderPlaylist(); achievements.forEach(function(a) { a.done = false; });
-            recalc(); renderAchievements(); renderShop(); updateUI();
+            initDailyQuests(); renderDailyQuests(); recalc(); renderAchievements(); renderShop(); updateUI();
         };
         var saveTick = 0, lastPhaseState = isPhase2();
         setInterval(function() {
@@ -1064,56 +1126,7 @@
             if (Date.now() - lastSyncTime > 3000) { lastSyncTime = Date.now(); syncLeaderboardOnline(); }
             updateUI();
         }, 100);
-        var lastTicketTime = 0;
-        document.getElementById('sendSupportBtn').onclick = function() {
-            var txt = document.getElementById('supText').value.trim();
-            var topic = document.getElementById('supTopic').value;
-            var attach = document.getElementById('supAttachSave').checked;
-            var statusEl = document.getElementById('supStatus');
-            if (txt.length < 3) { statusEl.style.color = '#e57373'; statusEl.textContent = 'Напишите хотя бы пару слов!'; return; }
-            if (Date.now() - lastTicketTime < 120000) { statusEl.style.color = '#e57373'; statusEl.textContent = 'Подождите 2 минуты перед следующим письмом.'; return; }
-            var btn = this; btn.disabled = true;
-            var ticketId = 't_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-            var payload = {
-                pid: playerId,
-                name: playerName,
-                topic: topic,
-                text: txt,
-                save: attach ? (localStorage.getItem('cookieClicker_saveData') || '') : '',
-                time: new Date().toLocaleString('ru-RU')
-            };
-            fetch(FIREBASE_URL + '/tickets/' + ticketId + '.json', {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }).then(function(res) {
-                if (!res.ok) throw new Error();
-                lastTicketTime = Date.now();
-                document.getElementById('supText').value = '';
-                statusEl.style.color = '#81c784';
-                statusEl.textContent = 'Письмо доставлено администратору! 🎄';
-                showToast('Обращение отправлено!');
-            }).catch(function() {
-                statusEl.style.color = '#e57373';
-                statusEl.textContent = 'Ошибка отправки. Проверьте интернет.';
-            }).finally(function() { btn.disabled = false; });
-        };
-        var lastReplyId = localStorage.getItem('cookieClicker_lastReply') || '';
-        function checkAdminReply() {
-            if (!FIREBASE_URL) return;
-            fetch(FIREBASE_URL + '/replies/' + playerId + '.json')
-                .then(function(res) { return res.json(); })
-                .then(function(data) {
-                    if (data && data.text && data.id !== lastReplyId) {
-                        lastReplyId = data.id;
-                        localStorage.setItem('cookieClicker_lastReply', lastReplyId);
-                        alert('🎄 Ответ от администратора:\n\n' + data.text);
-                    }
-                }).catch(function() {});
-        }
-        setInterval(checkAdminReply, 20000);
-        setTimeout(checkAdminReply, 2000);
-        loadGame(); startRealtimeLeaderboard(); setSkin(currentSkin); recalc(); renderPlaylist(); renderSkins(); renderAchievements(); renderShop(); updateUI();
+        loadGame(); initDailyQuests(); renderDailyQuests(); startRealtimeLeaderboard(); setSkin(currentSkin); recalc(); renderPlaylist(); renderSkins(); renderAchievements(); renderShop(); updateUI();
     </script>
 </body>
 </html>
