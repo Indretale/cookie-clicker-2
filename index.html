@@ -192,6 +192,11 @@
                     <button id="saveNameBtn" class="mp-btn">Сохранить имя</button>
                     <button id="refreshLbBtn" class="track-btn">Обновить 🔄</button>
                 </div>
+                <div class="panel-row">
+                    <button id="lbModeNormal" class="track-btn active">Печеньки 🍪</button>
+                    <button id="lbModeXmas" class="track-btn">Ивент (Леденцы) 🍬</button>
+                </div>
+                <div id="lbList" class="lb-list"></div>
                 <div id="lbList" class="lb-list"></div>
             </div>
         </div>
@@ -769,10 +774,29 @@
                 box.innerHTML = '<b>Новогодний ивент завершён! Все купленные скины остались в инвентаре.</b>';
             }
         }
+        var lbMode = 'normal';
+        document.getElementById('lbModeNormal').onclick = function() {
+            lbMode = 'normal';
+            this.classList.add('active');
+            document.getElementById('lbModeXmas').classList.remove('active');
+            renderLeaderboard();
+        };
+        document.getElementById('lbModeXmas').onclick = function() {
+            lbMode = 'xmas';
+            this.classList.add('active');
+            document.getElementById('lbModeNormal').classList.remove('active');
+            renderLeaderboard();
+        };
         function applyLeadersData(data) {
             if (!data) return;
             onlineLeaders = Object.keys(data).filter(function(k) { return data[k] && typeof data[k] === 'object'; }).map(function(k) {
-                return { id: k, name: data[k].name || 'Игрок', score: Number(data[k].score) || 0, isMe: k === playerId };
+                return {
+                    id: k,
+                    name: data[k].name || 'Игрок',
+                    score: Number(data[k].score) || 0,
+                    xmasScore: Number(data[k].xmasScore) || 0,
+                    isMe: k === playerId
+                };
             });
             renderLeaderboard();
         }
@@ -788,8 +812,19 @@
                         if (!msg.data) { onlineLeaders = onlineLeaders.filter(function(x) { return x.id !== id; }); }
                         else {
                             var found = onlineLeaders.find(function(x) { return x.id === id; });
-                            if (found) { found.name = msg.data.name || 'Игрок'; found.score = Number(msg.data.score) || 0; }
-                            else { onlineLeaders.push({ id: id, name: msg.data.name || 'Игрок', score: Number(msg.data.score) || 0, isMe: id === playerId }); }
+                            if (found) {
+                                found.name = msg.data.name || 'Игрок';
+                                found.score = Number(msg.data.score) || 0;
+                                found.xmasScore = Number(msg.data.xmasScore) || 0;
+                            } else {
+                                onlineLeaders.push({
+                                    id: id,
+                                    name: msg.data.name || 'Игрок',
+                                    score: Number(msg.data.score) || 0,
+                                    xmasScore: Number(msg.data.xmasScore) || 0,
+                                    isMe: id === playerId
+                                });
+                            }
                         }
                         renderLeaderboard();
                     }
@@ -800,32 +835,32 @@
         function syncLeaderboardOnline() {
             if (!FIREBASE_URL) return;
             var myScore = Math.floor(worlds.normal.val);
-            if (myScore <= 0 && playerName === 'Вы') return;
+            var myXmas = Math.floor(worlds.xmas.val);
+            if (myScore <= 0 && myXmas <= 0 && playerName === 'Вы') return;
             fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ name: playerName, score: myScore, updated: Date.now() })
+                body: JSON.stringify({ name: playerName, score: myScore, xmasScore: myXmas, updated: Date.now() })
             }).catch(function() {});
         }
-        document.getElementById('saveNameBtn').onclick = function() {
-            var val = document.getElementById('playerNameInput').value.trim();
-            if (val) { playerName = val; saveGame(); syncLeaderboardOnline(); renderLeaderboard(); }
-        };
-        document.getElementById('refreshLbBtn').onclick = function() {
-            var btn = this; btn.disabled = true; btn.textContent = 'Загрузка...'; syncLeaderboardOnline();
-            setTimeout(function() { btn.disabled = false; btn.textContent = 'Обновить 🔄'; showToast('Таблица лидеров обновлена!'); }, 800);
-        };
         function renderLeaderboard() {
             var listEl = document.getElementById('lbList'); if (!listEl) return;
-            var all = onlineLeaders.filter(function(x) { return x.score > 0 || x.isMe; });
+            var isEv = lbMode === 'xmas';
+            var all = onlineLeaders.filter(function(x) {
+                var val = isEv ? x.xmasScore : x.score;
+                return val > 0 || x.isMe;
+            });
             var meItem = all.find(function(x) { return x.isMe; });
             if (meItem) {
                 meItem.name = playerName;
                 meItem.score = Math.floor(worlds.normal.val);
+                meItem.xmasScore = Math.floor(worlds.xmas.val);
             } else {
-                all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), isMe: true });
+                all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), xmasScore: Math.floor(worlds.xmas.val), isMe: true });
             }
-            all.sort(function(a, b) { return b.score - a.score; });
+            all.sort(function(a, b) {
+                return isEv ? (b.xmasScore - a.xmasScore) : (b.score - a.score);
+            });
             listEl.innerHTML = '';
             all.slice(0, 20).forEach(function(item, idx) {
                 var row = document.createElement('div');
@@ -834,7 +869,8 @@
                 left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
                 var right = document.createElement('span');
                 right.style.color = 'var(--accent)';
-                right.textContent = item.score.toLocaleString('ru-RU') + ' печ.';
+                var val = isEv ? item.xmasScore : item.score;
+                right.textContent = val.toLocaleString('ru-RU') + (isEv ? ' лед.' : ' печ.');
                 row.appendChild(left); row.appendChild(right);
                 listEl.appendChild(row);
             });
