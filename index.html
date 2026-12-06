@@ -352,9 +352,10 @@
                     <div id="shopBody" class="sec-body"><div id="shop" class="shop-list"></div></div>
                 </div>
                 <div id="questsSec" class="section-card">
-                    <div class="sec-head" data-collapse="questsBody"><b>Ежедневные квесты (🪙 <span id="goldBal">0</span>)</b><button class="toggle-sec">Свернуть</button></div>
+                    <div class="sec-head" data-collapse="questsBody"><b>Ежедневные квесты (🍪✨ <span id="goldBal">0</span>)</b><button class="toggle-sec">Свернуть</button></div>
                     <div id="questsBody" class="sec-body">
-                        <div style="font-size:0.8rem;color:#ffe082;text-align:center;">Выполняйте задания дня и получайте Золотые Печеньки (🪙) для редких скинов!</div>
+                        <div class="timer-banner" id="questTimerBox" style="padding:6px 10px;font-size:0.84rem;">Новые задания через: <b>00:00:00</b></div>
+                        <div style="font-size:0.8rem;color:#ffe082;text-align:center;">Выполняйте задания дня и получайте Золотые Печеньки (🍪✨) для редких скинов!</div>
                         <div id="questsList" class="log-list"></div>
                     </div>
                 </div>
@@ -858,6 +859,23 @@
                 listEl.appendChild(box);
             });
         }
+        function updateQuestTimer() {
+            var box = document.getElementById('questTimerBox'); if (!box) return;
+            var now = new Date();
+            var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+            var diff = Math.max(0, tomorrow.getTime() - now.getTime());
+            var h = Math.floor(diff / 3600000);
+            var m = Math.floor((diff % 3600000) / 60000);
+            var s = Math.floor((diff % 60000) / 1000);
+            var pad = function(n) { return n < 10 ? '0' + n : n; };
+            box.innerHTML = 'Новые задания через: <b>' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
+
+            if (dailyState.date !== now.toDateString()) {
+                initDailyQuests();
+                renderDailyQuests();
+                saveGame();
+            }
+        }
         function updateEventTimer() {
             var box = document.getElementById('eventTimerBox'); if (!box) return;
             var now = Date.now(), p2 = isPhase2(), target = p2 ? PHASE2_END : PHASE2_START, diff = Math.max(0, target - now);
@@ -1071,7 +1089,7 @@
             else if (w.frenzyCooldown > 0) { frenzyBtn.disabled = true; frenzyBtn.textContent = 'Перезагрузка: ' + Math.ceil(w.frenzyCooldown) + ' сек'; }
             else { frenzyBtn.disabled = !isInf && w.val < 500; frenzyBtn.textContent = 'Лихорадка x2 (500 ' + w.short + ')'; }
             var cards = shopEl.querySelectorAll('.upgrade'); w.upgrades.forEach(function(u, i) { if (cards[i]) cards[i].classList.toggle('disabled', !isInf && w.val < u.cost); });
-            updateEventTimer(); renderNormalSkinShop(); renderEventShop(); renderLeaderboard(); checkAchievements();
+            updateEventTimer(); updateQuestTimer(); renderNormalSkinShop(); renderEventShop(); renderLeaderboard(); checkAchievements();
         }
         function applyCheat() {
             var code = cheatInput.value.trim().toLowerCase(), text = '';
