@@ -472,6 +472,11 @@
         ];
         var megaNotes = [293.7, 293.7, 587.3, 0, 440, 0, 0, 415.3, 0, 392, 0, 349.2, 0, 293.7, 349.2, 392, 261.6, 261.6, 587.3, 0, 440, 0, 0, 415.3, 0, 392, 0, 349.2, 0, 293.7, 349.2, 392];
         var bigShotNotes = [329.6, 0, 329.6, 392, 493.9, 0, 440, 392, 329.6, 0, 293.7, 329.6, 392, 0, 0, 0, 349.2, 0, 349.2, 440, 523.3, 0, 493.9, 440, 392, 0, 329.6, 293.7, 329.6, 0, 0, 0];
+        var stillAliveNotes = [
+            392.0, 369.99, 329.63, 329.63, 369.99, 0, 0, 0,
+            220.0, 392.0, 369.99, 329.63, 329.63, 369.99, 0, 293.66, 329.63, 0, 220.0, 0,
+            329.63, 369.99, 392.0, 329.63, 277.18, 293.66, 329.63, 220.0, 220.0, 369.99, 0, 0
+        ];
         var jingleNotes = [329.6, 329.6, 329.6, 0, 329.6, 329.6, 329.6, 0, 329.6, 392.0, 261.6, 293.7, 329.6, 0, 0, 0, 349.2, 349.2, 349.2, 349.2, 349.2, 329.6, 329.6, 329.6, 329.6, 293.7, 293.7, 329.6, 293.7, 0, 392.0, 0];
         var elochkaNotes = [261.6, 440.0, 440.0, 392.0, 440.0, 349.2, 261.6, 261.6, 261.6, 440.0, 440.0, 466.2, 392.0, 523.3, 0, 0, 523.3, 293.7, 293.7, 466.2, 466.2, 440.0, 392.0, 349.2, 261.6, 440.0, 440.0, 392.0, 440.0, 349.2, 0, 0];
         var defNormalUpg = [
@@ -646,6 +651,18 @@
                     if (stepIdx >= bigShotNotes.length) { if (loopTrack) stepIdx = 0; else { stopMusic(); return; } }
                     var n = bigShotNotes[stepIdx]; if (n > 0) { playTone(n, 'sawtooth', 0.14, 0.14, true); if (stepIdx % 4 === 0) playTone(n / 2, 'triangle', 0.22, 0.15, true); } stepIdx++;
                 }, 130);
+            } else if (id === 'portal_song') {
+                nowPlayingEl.textContent = 'Играет: Portal — Still Alive ♥'; stepIdx = 0;
+                activeTimer = setInterval(function() {
+                    if (stepIdx >= stillAliveNotes.length) { if (loopTrack) stepIdx = 0; else { stopMusic(); return; } }
+                    var n = stillAliveNotes[stepIdx];
+                    if (n > 0) {
+                        playTone(n, 'sine', 0.32, 0.18, true);
+                        playTone(n * 2, 'triangle', 0.14, 0.05, true);
+                        if (stepIdx % 4 === 0) playTone(n / 2, 'sine', 0.4, 0.12, true);
+                    }
+                    stepIdx++;
+                }, 230);
             } else if (id.indexOf('kai') === 0) {
                 var b = kaiBeats.find(function(x) { return x.id === id; });
                 if (b) {
@@ -668,6 +685,7 @@
             if (unlocked.kai) kaiBeats.forEach(function(b) { list.push({ id: b.id, title: b.title }); });
             if (unlocked.ut) list.push({ id: 'ut', title: 'UNDERTALE: Megalovania' });
             if (unlocked.dr) list.push({ id: 'dr', title: 'DELTARUNE: BIG SHOT' });
+            if (unlocked.portal) list.push({ id: 'portal_song', title: 'Portal: Still Alive ♥' });
             customFilesList.forEach(function(f, idx) { list.push({ id: 'file_' + idx, title: f.name.replace(/\.[^/.]+$/, '') }); });
             list.forEach(function(item) { var btn = document.createElement('button'); btn.className = 'track-btn' + (activeTrackId === item.id ? ' active' : ''); btn.textContent = item.title; btn.onclick = function() { playTrack(item.id); }; playerTracksEl.appendChild(btn); });
         }
@@ -826,6 +844,9 @@
          document.body.classList.toggle('matrix-mode', id === 'matrix');
          if (id === 'matrix') {
              eqStyle = 'bars'; eqCustomColor = '#00e676'; document.getElementById('eqColorPicker').value = '#00e676';
+         }
+         if (id === 'portal' && unlocked.portal && activeTrackId !== 'portal_song') {
+             renderPlaylist();
          }
             if (id === 'ny2027') {
                 eqStyle = 'mirror'; eqCustomColor = '#00f5d4'; document.getElementById('eqColorPicker').value = '#00f5d4';
@@ -1059,7 +1080,8 @@
                         if (!isInf) goldCookies -= item.cost;
                         unlocked[item.id] = true;
                         if (sfxOn) playTone(659.25, 'sine', 0.2, 0.25, false);
-                        renderSkins(); renderNormalSkinShop(); renderDailyQuests(); saveGame(); updateUI();
+                        renderSkins(); renderNormalSkinShop(); renderDailyQuests(); renderPlaylist();
+                        if (item.id === 'portal') playTrack('portal_song');
                     };
                 }
                 box.appendChild(top); box.appendChild(btn); grid.appendChild(box);
