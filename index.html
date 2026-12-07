@@ -1076,8 +1076,18 @@
             var w = worlds[worldMode]; w.totalClicks++; if (!isInf) w.val += w.clickPower;
             addQuestProgress('q_clicks', 1); if (worldMode === 'normal') addQuestProgress('q_earn', w.clickPower);
             if (sfxOn) {
-                if (currentSkin === 'ny2027' && worldMode === 'normal') { var notes2027 = [523.25, 659.25, 783.99, 1046.5]; playTone(notes2027[w.totalClicks % 4], 'sine', 0.16, 0.22, false); }
-                else { playTone(currentSkin === 'ut' || currentSkin === 'dr' ? 520 : 280 + Math.random() * 90, currentSkin === 'ut' || currentSkin === 'dr' ? 'square' : 'triangle', 0.07, 0.2, false); }
+                if (currentSkin === 'ny2027' && worldMode === 'normal') {
+                    var notes2027 = [523.25, 659.25, 783.99, 1046.5];
+                    playTone(notes2027[w.totalClicks % 4], 'sine', 0.16, 0.22, false);
+                } else if (currentSkin === 'among' && worldMode === 'normal') {
+                    playTone(587.33, 'sawtooth', 0.09, 0.16, false);
+                    setTimeout(function() { playTone(440, 'sawtooth', 0.14, 0.16, false); }, 75);
+                } else if (currentSkin === 'mc' && worldMode === 'normal') {
+                    playTone(135 + Math.random() * 25, 'triangle', 0.08, 0.28, false);
+                    playTone(90, 'square', 0.05, 0.12, false);
+                } else {
+                    playTone(currentSkin === 'ut' || currentSkin === 'dr' ? 520 : 280 + Math.random() * 90, currentSkin === 'ut' || currentSkin === 'dr' ? 'square' : 'triangle', 0.07, 0.2, false);
+                }
             }
             var el = document.createElement('div'); el.className = 'floating-text'; el.textContent = isInf ? '+∞' : '+' + w.clickPower;
             el.style.left = ((e.clientX || window.innerWidth / 2) - 15) + 'px'; el.style.top = ((e.clientY || window.innerHeight / 2) - 20) + 'px'; document.body.appendChild(el);
