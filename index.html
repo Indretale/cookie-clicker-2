@@ -846,10 +846,20 @@
             }
         }
         function addQuestProgress(qId, amount) {
-            initDailyQuests();
-            var changed = false;
-            dailyState.active.forEach(function(q) { if (q.id === qId && !q.claimed && q.prog < q.target) { q.prog = Math.min(q.target, q.prog + amount); changed = true; } });
-            if (changed) renderDailyQuests();
+        function initDailyQuests() {
+            var today = new Date().toDateString();
+            if (dailyState.date !== today || !dailyState.active.length) {
+                var dynamicEarnTarget = Math.max(50000, Math.floor((worlds.normal.cps || 0) * 120));
+                var shuffled = questPool.slice().sort(function() { return 0.5 - Math.random(); });
+                dailyState = {
+                    date: today,
+                    active: shuffled.slice(0, 3).map(function(q) {
+                        var t = q.id === 'q_earn' ? dynamicEarnTarget : q.target;
+                        var d = q.id === 'q_earn' ? ('Заработать ' + t.toLocaleString('ru-RU') + ' печенек за день') : q.desc;
+                        return { id: q.id, title: q.title, desc: d, target: t, reward: q.reward, prog: 0, claimed: false };
+                    })
+                };
+            }
         }
         function renderDailyQuests() {
             var listEl = document.getElementById('questsList'); if (!listEl) return;
@@ -1173,8 +1183,10 @@
                 var w = worlds[m];
                 if (w.frenzyTime > 0) { w.frenzyTime = Math.max(0, w.frenzyTime - 0.1); if (w.frenzyTime === 0) { w.frenzyCooldown = 45; if (worldMode === m) recalc(); } }
                 else if (w.frenzyCooldown > 0) w.frenzyCooldown = Math.max(0, w.frenzyCooldown - 0.1);
-                if (!isInf && w.cps > 0) w.val += w.cps / 10;
-            });
+                if (!isInf && w.cps > 0) {
+                    w.val += w.cps / 10;
+                    if (m === 'normal') addQuestProgress('q_earn', w.cps / 10);
+                }
             saveTick++; if (saveTick >= 10) { saveTick = 0; saveGame(); }
             if (Date.now() - lastSyncTime > 3000) { lastSyncTime = Date.now(); syncLeaderboardOnline(); }
             updateUI();
