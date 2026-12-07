@@ -178,6 +178,20 @@
         @media (max-width: 600px) { body { padding: 10px; } h1 { font-size: 1.5rem; } .cookie-section, .shop-section { padding: 16px; } #cookie { width: 160px; height: 160px; } .score { font-size: 1.85rem; } .shop-list { max-height: 290px; } }
         .btn-event-special { background: linear-gradient(135deg, #b71c1c, #1b5e20) !important; border-color: #ffd700 !important; color: #fff !important; box-shadow: 0 0 14px rgba(255, 215, 0, 0.55); animation: eventPulse 2.4s infinite ease-in-out; }
         @keyframes eventPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(255, 215, 0, 0.45); } 50% { transform: scale(1.04); box-shadow: 0 0 20px rgba(255, 82, 82, 0.8); } }
+        body.mc-mode {
+            --bg: linear-gradient(180deg, #5d99c6 0%, #81d4fa 45%, #4caf50 45% 49%, #6d4c41 49% 100%) !important;
+            --card: rgba(38, 25, 16, 0.9) !important;
+            --border: #558b2f !important;
+            --accent: #76ff03 !important;
+            --btn-txt: #1b2e07 !important;
+            --radius: 2px !important;
+            --shadow: 0 6px 0 #1b120b !important;
+            --font: 'Courier New', monospace !important;
+        }
+        body.mc-mode .btn-pill, body.mc-mode .mp-btn, body.mc-mode .track-btn, body.mc-mode .upgrade, body.mc-mode .inv-card {
+            border-width: 2px;
+            box-shadow: inset -2px -2px 0 rgba(0,0,0,0.45), inset 2px 2px 0 rgba(255,255,255,0.2);
+        }
     </style>
 </head>
 <body>
@@ -759,6 +773,7 @@
             }
             document.body.classList.toggle('ut-mode', id === 'ut' || id === 'dr');
             document.body.classList.toggle('ny2027-mode', id === 'ny2027');
+            document.body.classList.toggle('mc-mode', id === 'mc');
             if (id === 'ny2027') {
                 eqStyle = 'mirror'; eqCustomColor = '#00f5d4'; document.getElementById('eqColorPicker').value = '#00f5d4';
                 document.querySelectorAll('.eq-opt').forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-eq') === 'mirror'); });
@@ -1080,11 +1095,21 @@
                     var notes2027 = [523.25, 659.25, 783.99, 1046.5];
                     playTone(notes2027[w.totalClicks % 4], 'sine', 0.16, 0.22, false);
                 } else if (currentSkin === 'among' && worldMode === 'normal') {
-                    playTone(587.33, 'sawtooth', 0.09, 0.16, false);
-                    setTimeout(function() { playTone(440, 'sawtooth', 0.14, 0.16, false); }, 75);
-                } else if (currentSkin === 'mc' && worldMode === 'normal') {
-                    playTone(135 + Math.random() * 25, 'triangle', 0.08, 0.28, false);
-                    playTone(90, 'square', 0.05, 0.12, false);
+                    var amongSfxUrl = '';
+                    var playedExt = false;
+                    if (amongSfxUrl) {
+                        try {
+                            var aSfx = new Audio(amongSfxUrl);
+                            aSfx.volume = sfxVol;
+                            aSfx.play().catch(function() {});
+                            playedExt = true;
+                        } catch(err) {}
+                    }
+                    if (!playedExt) {
+                        playTone(130.81, 'sawtooth', 0.45, 0.18, false);
+                        playTone(155.56, 'triangle', 0.45, 0.16, false);
+                        setTimeout(function() { playTone(196.0, 'sawtooth', 0.35, 0.14, false); }, 60);
+                    }
                 } else {
                     playTone(currentSkin === 'ut' || currentSkin === 'dr' ? 520 : 280 + Math.random() * 90, currentSkin === 'ut' || currentSkin === 'dr' ? 'square' : 'triangle', 0.07, 0.2, false);
                 }
