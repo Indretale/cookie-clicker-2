@@ -1100,6 +1100,13 @@
                     playTone(523.25, 'sine', 0.22, 0.14, false);
                     playTone(783.99, 'sine', 0.14, 0.08, false);
                 } else {
+                    playTone(currentSkin === 'ut' || currentSkin === 'dr' ? 520 : 280 + Math.random() * 90, currentSkin === 'ut' || currentSkin === 'dr' ? 'square' : 'triangle', 0.07, 0.2, false);
+                }
+            }
+            var el = document.createElement('div'); el.className = 'floating-text'; el.textContent = isInf ? '+∞' : '+' + w.clickPower;
+            el.style.left = ((e.clientX || window.innerWidth / 2) - 15) + 'px'; el.style.top = ((e.clientY || window.innerHeight / 2) - 20) + 'px'; document.body.appendChild(el);
+            setTimeout(function() { el.remove(); }, 800); updateUI();
+        };
         function renderOrbit() {
             var orbit = document.getElementById('visualOrbit'); if (!orbit) return; orbit.innerHTML = '';
             var icons = new Array(); worlds[worldMode].upgrades.forEach(function(u) { var c = Math.min(u.count, 4); for (var k = 0; k < c; k++) icons.push(u.icon); });
