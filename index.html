@@ -48,6 +48,7 @@
         .q-fill { height: 100%; background: linear-gradient(90deg, #ffd740, #ff9800); transition: width 0.25s; }
         .lb-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.06); border: 1px solid var(--border); padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; }
         .lb-row.me { border-color: var(--accent); background: rgba(255,255,255,0.14); font-weight: bold; }
+        .title-badge { display: inline-block; background: linear-gradient(90deg, #ffd700, #ff9800); color: #1e1207; font-size: 0.72rem; font-weight: 900; padding: 2px 7px; border-radius: 6px; margin-left: 6px; vertical-align: middle; box-shadow: 0 0 8px rgba(255, 215, 0, 0.5); }
         .event-shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 10px; }
         .ev-item { background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
         .gold-frame { border: 2px solid #ffd700 !important; box-shadow: 0 0 12px rgba(255, 215, 0, 0.45); }
@@ -162,6 +163,12 @@
         .ach-item b { display: block; font-size: 0.92rem; color: var(--accent); margin-bottom: 3px; }
         .ach-item span { font-size: 0.8rem; color: #d7ccc8; }
         .ach-toast { position: fixed; bottom: 16px; right: 16px; left: 16px; max-width: 340px; margin: 0 auto; background: #111; border: 2px solid var(--accent); color: #fff; padding: 12px 16px; border-radius: 12px; z-index: 9999; text-align: center; animation: floatUp 3s ease forwards; }
+        .mail-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(5px); z-index: 10000; display: flex; align-items: center; justify-content: center; padding: 16px; animation: fadeInBg 0.3s ease forwards; }
+        .mail-card { background: linear-gradient(145deg, #2b180a, #140b04); border: 3px solid #ffd700; border-radius: 20px; max-width: 420px; width: 100%; padding: 24px 20px; text-align: center; box-shadow: 0 0 40px rgba(255, 215, 0, 0.55); position: relative; animation: letterFlyIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .mail-seal { width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle, #ff5252, #b71c1c); border: 3px solid #ffd700; margin: -48px auto 12px; display: flex; align-items: center; justify-content: center; font-size: 1.7rem; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
+        .mail-text { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,215,0,0.35); border-radius: 12px; padding: 14px; margin: 14px 0 18px; font-size: 0.96rem; line-height: 1.45; color: #fff8e1; white-space: pre-wrap; text-align: left; }
+        @keyframes fadeInBg { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes letterFlyIn { 0% { opacity: 0; transform: translateY(70px) scale(0.75) rotate(-4deg); } 70% { transform: translateY(-6px) scale(1.02) rotate(1deg); } 100% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); } }
         .floating-text { position: fixed; color: var(--accent); font-weight: bold; font-size: 1.4rem; pointer-events: none; z-index: 9999; text-shadow: 1px 1px 3px #000; animation: floatUp 0.8s ease-out forwards; }
         @keyframes floatUp { 0% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(-55px) scale(1.2); } }
         .reset-btn { margin-top: 14px; background: transparent; border: 1px solid var(--border); color: #d7ccc8; padding: 8px 14px; border-radius: calc(var(--radius) / 2); cursor: pointer; font-size: 0.85rem; }
@@ -181,7 +188,7 @@
             <button class="btn-pill sec-toggle-btn" data-target="eventsSec">Ивенты 🎄</button>
             <button class="btn-pill sec-toggle-btn" data-target="questsSec">Квесты 📜</button>
             <button class="btn-pill sec-toggle-btn" data-target="invSec">Инвентарь 🎒</button>
-            <button class="btn-pill sec-toggle-btn" data-target="skinShopSec">Скины 🪙</button>
+            <button class="btn-pill sec-toggle-btn" data-target="skinShopSec">Скины 🍪✨</button>
             <button class="btn-pill sec-toggle-btn" data-target="lbSec">Лидеры 🏆</button>
             <button class="btn-pill sec-toggle-btn" data-target="audioSec">Звук</button>
             <button class="btn-pill sec-toggle-btn" data-target="customSec">Стиль и скины</button>
@@ -299,7 +306,8 @@
             <div class="sec-head" data-collapse="changelogBody"><b>Журнал обновлений</b><button class="toggle-sec">Свернуть</button></div>
             <div id="changelogBody" class="sec-body">
                 <div class="log-list">
-                    <div class="log-item"><b>v2.6 — Ежедневные квесты, Золотые печеньки и скин-отсылки</b>Добавлены задания дня с наградой 🪙, скины Minecraft, Among Us, Матрица и Portal, а также рейтинг по леденцам и почта поддержки.</div>
+                    <div class="log-item"><b>v2.7 — Незначительные технические изменения и улучшения</b>Улучшена плавность интерфейса, оптимизирована синхронизация данных и внесены мелкие визуальные исправления.</div>
+                    <div class="log-item"><b>v2.6 — Ежедневные квесты, Золотые печеньки и скин-отсылки</b>Добавлены задания дня с наградой 🍪✨, скины Minecraft, Among Us, Матрица и Portal, а также рейтинг по леденцам и почта поддержки.</div>
                     <div class="log-item"><b>v2.5 — Ротация ивента 12 декабря и эволюция «2026-2027»</b>Добавлен таймер смены наборов 12 декабря 00:00, новые ёлочные скины и 3D-шар «2026-2027».</div>
                 </div>
             </div>
@@ -360,7 +368,7 @@
                     </div>
                 </div>
                 <div id="skinShopSec" class="section-card">
-                    <div class="sec-head" data-collapse="skinShopBody"><b>Магазин скинов (🪙 Золотые печеньки)</b><button class="toggle-sec">Свернуть</button></div>
+                    <div class="sec-head" data-collapse="skinShopBody"><b>Магазин скинов (🍪✨ Золотые печеньки)</b><button class="toggle-sec">Свернуть</button></div>
                     <div id="skinShopBody" class="sec-body"><div id="normalSkinShopGrid" class="event-shop-grid"></div></div>
                 </div>
             </div>
@@ -835,7 +843,7 @@
             dailyState.active.forEach(function(q) {
                 var box = document.createElement('div'); box.className = 'log-item';
                 var top = document.createElement('div'); top.style.display = 'flex'; top.style.justifyContent = 'space-between'; top.style.alignItems = 'center';
-                var title = document.createElement('b'); title.textContent = q.title + ' (+' + q.reward + ' 🪙)';
+                var title = document.createElement('b'); title.textContent = q.title + ' (+' + q.reward + ' 🍪✨)';
                 var cnt = document.createElement('span'); cnt.style.fontSize = '0.8rem'; cnt.textContent = Math.floor(q.prog) + '/' + q.target;
                 top.appendChild(title); top.appendChild(cnt);
                 var desc = document.createElement('div'); desc.style.fontSize = '0.82rem'; desc.textContent = q.desc;
@@ -844,11 +852,11 @@
                 bar.appendChild(fill); box.appendChild(top); box.appendChild(desc); box.appendChild(bar);
                 if (q.prog >= q.target && !q.claimed) {
                     var btn = document.createElement('button'); btn.className = 'mp-btn'; btn.style.marginTop = '8px'; btn.style.padding = '5px 10px'; btn.style.fontSize = '0.8rem';
-                    btn.textContent = 'Забрать награду (+' + q.reward + ' 🪙)';
+                    btn.textContent = 'Забрать награду (+' + q.reward + ' 🍪✨)';
                     btn.onclick = function() {
                         q.claimed = true; goldCookies += q.reward;
                         if (sfxOn) playTone(880, 'sine', 0.25, 0.25, false);
-                        showToast('Получено +' + q.reward + ' Золотых Печенек! 🪙');
+                        showToast('Получено +' + q.reward + ' Золотых Печенек! 🍪✨');
                         saveGame(); renderDailyQuests(); renderNormalSkinShop();
                     };
                     box.appendChild(btn);
@@ -864,17 +872,10 @@
             var now = new Date();
             var tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
             var diff = Math.max(0, tomorrow.getTime() - now.getTime());
-            var h = Math.floor(diff / 3600000);
-            var m = Math.floor((diff % 3600000) / 60000);
-            var s = Math.floor((diff % 60000) / 1000);
+            var h = Math.floor(diff / 3600000), m = Math.floor((diff % 3600000) / 60000), s = Math.floor((diff % 60000) / 1000);
             var pad = function(n) { return n < 10 ? '0' + n : n; };
             box.innerHTML = 'Новые задания через: <b>' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</b>';
-
-            if (dailyState.date !== now.toDateString()) {
-                initDailyQuests();
-                renderDailyQuests();
-                saveGame();
-            }
+            if (dailyState.date !== now.toDateString()) { initDailyQuests(); renderDailyQuests(); saveGame(); }
         }
         function updateEventTimer() {
             var box = document.getElementById('eventTimerBox'); if (!box) return;
@@ -890,7 +891,7 @@
         function applyLeadersData(data) {
             if (!data) return;
             onlineLeaders = Object.keys(data).filter(function(k) { return data[k] && typeof data[k] === 'object'; }).map(function(k) {
-                return { id: k, name: data[k].name || 'Игрок', score: Number(data[k].score) || 0, xmasScore: Number(data[k].xmasScore) || 0, isMe: k === playerId };
+                return { id: k, name: data[k].name || 'Игрок', score: Number(data[k].score) || 0, xmasScore: Number(data[k].xmasScore) || 0, title: data[k].title || '', isMe: k === playerId };
             });
             renderLeaderboard();
         }
@@ -906,8 +907,8 @@
                         if (!msg.data) onlineLeaders = onlineLeaders.filter(function(x) { return x.id !== id; });
                         else {
                             var found = onlineLeaders.find(function(x) { return x.id === id; });
-                            if (found) { found.name = msg.data.name || 'Игрок'; found.score = Number(msg.data.score) || 0; found.xmasScore = Number(msg.data.xmasScore) || 0; }
-                            else onlineLeaders.push({ id: id, name: msg.data.name || 'Игрок', score: Number(msg.data.score) || 0, xmasScore: Number(msg.data.xmasScore) || 0, isMe: id === playerId });
+                            if (found) { found.name = msg.data.name || 'Игрок'; found.score = Number(msg.data.score) || 0; found.xmasScore = Number(msg.data.xmasScore) || 0; if (msg.data.title !== undefined) found.title = msg.data.title; }
+                            else onlineLeaders.push({ id: id, name: msg.data.name || 'Игрок', score: Number(msg.data.score) || 0, xmasScore: Number(msg.data.xmasScore) || 0, title: msg.data.title || '', isMe: id === playerId });
                         }
                         renderLeaderboard();
                     }
@@ -919,7 +920,7 @@
             if (!FIREBASE_URL) return;
             var myScore = Math.floor(worlds.normal.val), myXmas = Math.floor(worlds.xmas.val);
             if (myScore <= 0 && myXmas <= 0 && playerName === 'Вы') return;
-            fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: playerName, score: myScore, xmasScore: myXmas, updated: Date.now() }) }).catch(function() {});
+            fetch(FIREBASE_URL + '/leaders/' + playerId + '.json', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: playerName, score: myScore, xmasScore: myXmas, updated: Date.now() }) }).catch(function() {});
         }
         document.getElementById('saveNameBtn').onclick = function() { var val = document.getElementById('playerNameInput').value.trim(); if (val) { playerName = val; saveGame(); syncLeaderboardOnline(); renderLeaderboard(); } };
         document.getElementById('refreshLbBtn').onclick = function() { var btn = this; btn.disabled = true; btn.textContent = 'Загрузка...'; syncLeaderboardOnline(); setTimeout(function() { btn.disabled = false; btn.textContent = 'Обновить 🔄'; showToast('Таблица лидеров обновлена!'); }, 800); };
@@ -929,12 +930,14 @@
             var all = onlineLeaders.filter(function(x) { return (isEv ? x.xmasScore : x.score) > 0 || x.isMe; });
             var meItem = all.find(function(x) { return x.isMe; });
             if (meItem) { meItem.name = playerName; meItem.score = Math.floor(worlds.normal.val); meItem.xmasScore = Math.floor(worlds.xmas.val); }
-            else all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), xmasScore: Math.floor(worlds.xmas.val), isMe: true });
+            else all.push({ id: playerId, name: playerName, score: Math.floor(worlds.normal.val), xmasScore: Math.floor(worlds.xmas.val), title: '', isMe: true });
             all.sort(function(a, b) { return isEv ? (b.xmasScore - a.xmasScore) : (b.score - a.score); });
             listEl.innerHTML = '';
             all.slice(0, 20).forEach(function(item, idx) {
                 var row = document.createElement('div'); row.className = 'lb-row' + (item.isMe ? ' me' : '');
-                var left = document.createElement('span'); left.textContent = '#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '');
+                var left = document.createElement('span');
+                left.appendChild(document.createTextNode('#' + (idx + 1) + ' ' + item.name + (item.isMe ? ' (Вы)' : '')));
+                if (item.title) { var badge = document.createElement('span'); badge.className = 'title-badge'; badge.textContent = item.title; left.appendChild(badge); }
                 var right = document.createElement('span'); right.style.color = 'var(--accent)'; right.textContent = (isEv ? item.xmasScore : item.score).toLocaleString('ru-RU') + (isEv ? ' лед.' : ' печ.');
                 row.appendChild(left); row.appendChild(right); listEl.appendChild(row);
             });
@@ -953,7 +956,7 @@
                 if (unlocked[item.id]) { btn.disabled = true; btn.textContent = 'В инвентаре ✓'; }
                 else {
                     btn.disabled = !isInf && goldCookies < item.cost;
-                    btn.textContent = 'Купить (' + item.cost + ' 🪙)';
+                    btn.textContent = 'Купить (' + item.cost + ' 🍪✨)';
                     btn.onclick = function() {
                         if (!isInf && goldCookies < item.cost) return;
                         if (!isInf) goldCookies -= item.cost;
@@ -1114,11 +1117,23 @@
                 .catch(function() { statusEl.style.color = '#e57373'; statusEl.textContent = 'Ошибка отправки. Проверьте интернет.'; })
                 .finally(function() { btn.disabled = false; });
         };
+        function showAdminLetter(text) {
+            if (sfxOn) { playTone(523.25, 'sine', 0.15, 0.22, false); setTimeout(function() { playTone(659.25, 'sine', 0.15, 0.22, false); }, 110); setTimeout(function() { playTone(783.99, 'sine', 0.3, 0.25, false); }, 220); }
+            var overlay = document.createElement('div'); overlay.className = 'mail-overlay';
+            var card = document.createElement('div'); card.className = 'mail-card';
+            var seal = document.createElement('div'); seal.className = 'mail-seal'; seal.textContent = '🎄';
+            var head = document.createElement('div'); head.style.color = '#ffd700'; head.style.fontWeight = 'bold'; head.style.fontSize = '1.15rem'; head.textContent = 'Письмо от Администратора ✉️';
+            var body = document.createElement('div'); body.className = 'mail-text'; body.textContent = text;
+            var btn = document.createElement('button'); btn.className = 'mp-btn'; btn.style.padding = '10px 22px'; btn.textContent = 'Прочитано ✨';
+            btn.onclick = function() { overlay.remove(); };
+            card.appendChild(seal); card.appendChild(head); card.appendChild(body); card.appendChild(btn);
+            overlay.appendChild(card); document.body.appendChild(overlay);
+        }
         var lastReplyId = localStorage.getItem('cookieClicker_lastReply') || '';
         function checkAdminReply() {
             if (!FIREBASE_URL) return;
             fetch(FIREBASE_URL + '/replies/' + playerId + '.json').then(function(res) { return res.json(); }).then(function(data) {
-                if (data && data.text && data.id !== lastReplyId) { lastReplyId = data.id; localStorage.setItem('cookieClicker_lastReply', lastReplyId); alert('🎄 Ответ от администратора:\n\n' + data.text); }
+                if (data && data.text && String(data.id) !== String(lastReplyId)) { lastReplyId = String(data.id); localStorage.setItem('cookieClicker_lastReply', lastReplyId); showAdminLetter(data.text); }
             }).catch(function() {});
         }
         setInterval(checkAdminReply, 20000); setTimeout(checkAdminReply, 2000);
