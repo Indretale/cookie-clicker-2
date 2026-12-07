@@ -431,7 +431,12 @@
                 </div>
                 <div id="skinShopSec" class="section-card">
                     <div class="sec-head" data-collapse="skinShopBody"><b>Магазин скинов (🍪✨ Золотые печеньки)</b><button class="toggle-sec">Свернуть</button></div>
-                    <div id="skinShopBody" class="sec-body"><div id="normalSkinShopGrid" class="event-shop-grid"></div></div>
+                    <div id="skinShopBody" class="sec-body">
+                        <div class="panel-row">
+                            <button id="refundSkinsBtn" class="track-btn" style="width:100%;font-size:0.82rem;">Сбросить магазин и вернуть 🍪✨</button>
+                        </div>
+                        <div id="normalSkinShopGrid" class="event-shop-grid"></div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1060,6 +1065,31 @@
                 box.appendChild(top); box.appendChild(btn); grid.appendChild(box);
             });
         }
+        document.getElementById('refundSkinsBtn').onclick = function() {
+            var refund = 0, boughtCount = 0;
+            normalSkinShopItems.forEach(function(item) {
+                if (unlocked[item.id]) {
+                    refund += item.cost;
+                    boughtCount++;
+                }
+            });
+            if (boughtCount === 0) {
+                showToast('У вас нет купленных скинов из этого магазина!');
+                return;
+            }
+            if (!confirm('Вернуть все купленные скины (' + boughtCount + ' шт.) в магазин и забрать обратно ' + refund + ' 🍪✨?')) return;
+            normalSkinShopItems.forEach(function(item) {
+                if (unlocked[item.id]) {
+                    unlocked[item.id] = false;
+                    if (currentSkin === item.id) setSkin('classic');
+                }
+            });
+            goldCookies += refund;
+            lastShopGold = -1;
+            if (sfxOn) playTone(587.33, 'sine', 0.22, 0.25, false);
+            showToast('Возвращено +' + refund + ' 🍪✨!');
+            renderSkins(); renderDailyQuests(); renderNormalSkinShop(); saveGame(); updateUI();
+        };
         function renderEventShop() {
             var grid = document.getElementById('eventShopGrid'); grid.innerHTML = '';
             var curPhase = isPhase2() ? 2 : 1;
