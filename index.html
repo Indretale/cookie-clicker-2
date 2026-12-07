@@ -1181,14 +1181,11 @@
                 var w = worlds[m];
                 if (w.frenzyTime > 0) { w.frenzyTime = Math.max(0, w.frenzyTime - 0.1); if (w.frenzyTime === 0) { w.frenzyCooldown = 45; if (worldMode === m) recalc(); } }
                 else if (w.frenzyCooldown > 0) w.frenzyCooldown = Math.max(0, w.frenzyCooldown - 0.1);
-                if (!isInf && w.cps > 0) {
-                    w.val += w.cps / 10;
-                    if (m === 'normal') addQuestProgress('q_earn', w.cps / 10);
-                }
+                if (!isInf && w.cps > 0) { w.val += w.cps / 10; if (m === 'normal') addQuestProgress('q_earn', w.cps / 10); }
+            });
             saveTick++; if (saveTick >= 10) { saveTick = 0; saveGame(); }
             if (Date.now() - lastSyncTime > 3000) { lastSyncTime = Date.now(); syncLeaderboardOnline(); }
             updateUI();
-            }
         }, 100);
         loadGame(); initDailyQuests(); renderDailyQuests(); startRealtimeLeaderboard(); setSkin(currentSkin); recalc(); renderPlaylist(); renderSkins(); renderAchievements(); renderShop(); updateUI();
     </script>
