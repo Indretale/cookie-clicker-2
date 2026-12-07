@@ -176,6 +176,8 @@
         .pc-layout, .pc-col { display: flex; flex-direction: column; gap: 12px; width: 100%; }
         @media (min-width: 1024px) { .main-wrap { max-width: 1380px; } .pc-layout { display: grid; grid-template-columns: 370px 1fr 380px; gap: 18px; align-items: start; } .pc-center { position: sticky; top: 14px; } .pc-layout .section-card { margin-bottom: 0; } .shop-list { max-height: 330px; } .inv-grid, .ach-grid, .event-shop-grid { max-height: 270px; overflow-y: auto; padding-right: 4px; } }
         @media (max-width: 600px) { body { padding: 10px; } h1 { font-size: 1.5rem; } .cookie-section, .shop-section { padding: 16px; } #cookie { width: 160px; height: 160px; } .score { font-size: 1.85rem; } .shop-list { max-height: 290px; } }
+        .btn-event-special { background: linear-gradient(135deg, #b71c1c, #1b5e20) !important; border-color: #ffd700 !important; color: #fff !important; box-shadow: 0 0 14px rgba(255, 215, 0, 0.55); animation: eventPulse 2.4s infinite ease-in-out; }
+        @keyframes eventPulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(255, 215, 0, 0.45); } 50% { transform: scale(1.04); box-shadow: 0 0 20px rgba(255, 82, 82, 0.8); } }
     </style>
 </head>
 <body>
@@ -185,16 +187,17 @@
     <div class="main-wrap">
         <h1>Куки Кликер</h1>
         <div class="top-bar">
-            <button class="btn-pill sec-toggle-btn" data-target="eventsSec">Ивенты 🎄</button>
+            <button class="btn-pill btn-event-special sec-toggle-btn" data-target="eventsSec">Ивенты 🎄</button>
             <button class="btn-pill sec-toggle-btn" data-target="questsSec">Квесты 📜</button>
             <button class="btn-pill sec-toggle-btn" data-target="invSec">Инвентарь 🎒</button>
             <button class="btn-pill sec-toggle-btn" data-target="skinShopSec">Скины 🍪✨</button>
             <button class="btn-pill sec-toggle-btn" data-target="lbSec">Лидеры 🏆</button>
-            <button class="btn-pill sec-toggle-btn" data-target="audioSec">Звук</button>
-            <button class="btn-pill sec-toggle-btn" data-target="customSec">Стиль и скины</button>
-            <button class="btn-pill sec-toggle-btn" data-target="playerSec">Плеер</button>
+            <button class="btn-pill sec-toggle-btn" data-target="audioSec">Звук 🔊</button>
+            <button class="btn-pill sec-toggle-btn" data-target="customSec">Стиль и скины 🎨</button>
+            <button class="btn-pill sec-toggle-btn" data-target="playerSec">Плеер 🎵</button>
             <button class="btn-pill sec-toggle-btn" data-target="supportSec">Поддержка ✉️</button>
-            <button class="btn-pill sec-toggle-btn" data-target="changelogSec">Обновления</button>
+            <button class="btn-pill sec-toggle-btn" data-target="changelogSec">Обновления 📰</button>
+        </div>
         </div>
 
         <div id="eventsSec" class="section-card panel-closed">
@@ -234,6 +237,7 @@
                     <label>SFX: <input type="range" id="sfxVol" min="0" max="1" step="0.05" value="0.7"></label>
                     <label>Музыка: <input type="range" id="musVol" min="0" max="1" step="0.05" value="0.6"></label>
                     <label><input type="checkbox" id="loopCheck"> Повтор трека</label>
+                    <label><input type="checkbox" id="autoAmbCheck" checked> Авто-эмбиент при смене мира</label>
                 </div>
             </div>
         </div>
@@ -389,7 +393,7 @@
             normal: { val: 0, totalClicks: 0, clickPower: 1, cps: 0, bonusClick: 0, frenzyTime: 0, frenzyCooldown: 0, unit: 'печенек', short: 'печ.', shopName: 'Магазин улучшений', upgrades: new Array() },
             xmas: { val: 0, totalClicks: 0, clickPower: 1, cps: 0, bonusClick: 0, frenzyTime: 0, frenzyCooldown: 0, unit: 'леденцов', short: 'лед.', shopName: 'Магазин Леденцов', upgrades: new Array() }
         };
-        var goldCookies = 0, usedFrenzy = false, sfxOn = true, sfxVol = 0.7, musVol = 0.6, loopTrack = false;
+        var goldCookies = 0, usedFrenzy = false, sfxOn = true, autoAmbient = true, sfxVol = 0.7, musVol = 0.6, loopTrack = false;
         var eqStyle = 'bars', eqCustomColor = '#ff9800', currentThemeClass = '';
         var audioCtx = null, analyser = null, musicGainNode = null, sfxGainNode = null, mediaSourceLinked = false;
         var activeTimer = null, stepIdx = 0, activeTrackId = '', customFilesList = new Array(), pendingSkinImg = '';
@@ -638,6 +642,10 @@
         document.getElementById('sfxVol').oninput = function() { sfxVol = Number(this.value); if (sfxGainNode) sfxGainNode.gain.value = sfxVol; };
         document.getElementById('musVol').oninput = function() { musVol = Number(this.value); if (musicGainNode) musicGainNode.gain.value = musVol; };
         document.getElementById('loopCheck').onchange = function() { loopTrack = this.checked; localAudio.loop = loopTrack; };
+        document.getElementById('autoAmbCheck').onchange = function() {
+    autoAmbient = this.checked;
+    if (!autoAmbient && (activeTrackId === 'ambient' || activeTrackId === 'xmas_amb')) stopMusic();
+};
         document.getElementById('stopMusicBtn').onclick = stopMusic;
         document.getElementById('mp3Upload').onchange = function(e) { if (e.target.files.length) { customFilesList = customFilesList.concat(Array.from(e.target.files)); renderPlaylist(); playTrack('file_' + (customFilesList.length - e.target.files.length)); } };
 
@@ -801,23 +809,30 @@
             });
             var cntEl = document.getElementById('invCount'); if (cntEl) cntEl.textContent = count;
         }
-        function switchWorld(mode) {
-            worldMode = mode;
-            document.getElementById('modeNormalBtn').classList.toggle('active', mode === 'normal');
-            document.getElementById('modeXmasBtn').classList.toggle('active', mode === 'xmas');
-            document.body.classList.toggle('xmas-world', mode === 'xmas');
-            if (mode === 'xmas') {
-                document.body.classList.remove('theme-cyber', 'theme-neon', 'theme-space', 'theme-emerald', 'kai-mode', 'ut-mode', 'ny2027-mode');
-                document.body.classList.add('theme-xmas');
-                cookieBtn.className = 'skin-cane'; cookieBtn.style.background = ''; cookieBtn.style.backgroundImage = '';
-                playTrack('xmas_amb'); firstAudioStarted = true;
-            } else {
-                document.body.classList.remove('theme-xmas');
-                if (currentThemeClass) document.body.classList.add(currentThemeClass);
-                setSkin(currentSkin); playTrack('ambient'); firstAudioStarted = true;
-            }
-            recalc(); renderSkins(); renderShop(); updateUI();
-        }
+     function switchWorld(mode) {
+         worldMode = mode;
+         document.getElementById('modeNormalBtn').classList.toggle('active', mode === 'normal');
+         document.getElementById('modeXmasBtn').classList.toggle('active', mode === 'xmas');
+         document.body.classList.toggle('xmas-world', mode === 'xmas');
+         if (mode === 'xmas') {
+             document.body.classList.remove('theme-cyber', 'theme-neon', 'theme-space', 'theme-emerald', 'kai-mode', 'ut-mode', 'ny2027-mode');
+             document.body.classList.add('theme-xmas');
+             cookieBtn.className = 'skin-cane'; cookieBtn.style.background = ''; cookieBtn.style.backgroundImage = '';
+             if (autoAmbient) { playTrack('xmas_amb'); firstAudioStarted = true; }
+         } else {
+             document.body.classList.remove('theme-xmas');
+             if (currentThemeClass) document.body.classList.add(currentThemeClass);
+             setSkin(currentSkin);
+             if (autoAmbient) { playTrack('ambient'); firstAudioStarted = true; }
+         }
+         recalc(); renderSkins(); renderShop(); updateUI();
+     }
+     document.body.addEventListener('pointerdown', function() {
+         if (autoAmbient && !firstAudioStarted && !activeTrackId) {
+             firstAudioStarted = true;
+             playTrack(worldMode === 'xmas' ? 'xmas_amb' : 'ambient');
+         }
+     }, { once: true });
         document.getElementById('modeNormalBtn').onclick = function() { switchWorld('normal'); };
         document.getElementById('modeXmasBtn').onclick = function() { switchWorld('xmas'); };
         document.body.addEventListener('pointerdown', function() {
