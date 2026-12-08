@@ -405,7 +405,7 @@
         var PHASE2_END = new Date('2026-12-19T00:00:00').getTime();
         function isPhase2() { return Date.now() >= PHASE2_START; }
 
-        var FIREBASE_URL = 'https://cookie-clicker-2-local-default-rtdb.firebaseio.com/';
+        var FIREBASE_URL = 'https://cookie-clicker-2-local-default-rtdb.firebaseio.com';
         var playerId = localStorage.getItem('cookieClicker_pid');
         if (!playerId) { playerId = 'p_' + Date.now() + '_' + Math.floor(Math.random() * 10000); localStorage.setItem('cookieClicker_pid', playerId); }
         var onlineLeaders = new Array(), lastSyncTime = 0, lbStream = null, lbMode = 'normal';
@@ -972,9 +972,20 @@
                         renderLeaderboard();
                     }
                 });
-                lbStream.addEventListener('patch', function() { syncLeaderboardOnline(); });
-            } catch(e) {}
+         lbStream.addEventListener('patch', function(e) {
+    try {
+        var msg = JSON.parse(e.data);
+        var id = msg.path.replace('/', '');
+        var found = onlineLeaders.find(function(x) { return x.id === id; });
+        if (found && msg.data) {
+            if (msg.data.name !== undefined) found.name = msg.data.name;
+            if (msg.data.score !== undefined) found.score = Number(msg.data.score) || 0;
+            if (msg.data.xmasScore !== undefined) found.xmasScore = Number(msg.data.xmasScore) || 0;
+            if (msg.data.title !== undefined) found.title = msg.data.title;
+            renderLeaderboard();
         }
+    } catch(err) {}
+});
         function syncLeaderboardOnline() {
             if (!FIREBASE_URL) return;
             var myScore = Math.floor(worlds.normal.val), myXmas = Math.floor(worlds.xmas.val);
