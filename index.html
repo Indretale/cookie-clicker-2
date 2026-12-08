@@ -986,6 +986,8 @@
         }
     } catch(err) {}
 });
+            } catch(e) {}
+        }
         function syncLeaderboardOnline() {
             if (!FIREBASE_URL) return;
             var myScore = Math.floor(worlds.normal.val), myXmas = Math.floor(worlds.xmas.val);
